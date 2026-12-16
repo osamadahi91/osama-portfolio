@@ -314,49 +314,59 @@ html[dir="rtl"] h2.reveal:not(.in){transform:translateX(38px)}
 .exp-role{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em;line-height:1.8;margin-top:12px;text-transform:uppercase}
 .exp-row p{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.75;max-width:470px}
 
-/* client reviews */
-.reviews{--gold:#f2b544;margin-top:52px}
-html[data-theme="light"] .reviews{--gold:#9c6800}
+/* client reviews — site-themed slider (charcoal / cyan, site type) */
+.reviews{margin-top:52px}
 .review-summary{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 32px}
 .review-score{display:flex;align-items:center;gap:16px}
 .review-score b{font-size:52px;line-height:1;letter-spacing:-.05em;font-weight:800}
-.review-score .trust-stars{color:var(--gold);font-size:21px;letter-spacing:3px;line-height:1}
+.review-score .trust-stars{color:var(--cyan);font-size:21px;letter-spacing:3px;line-height:1}
 .review-score .trust-stars small{display:block;margin-top:8px;font-size:12.5px;letter-spacing:0;color:var(--muted);font-weight:600}
 .review-metric{border-inline-start:1px solid var(--line);padding-inline-start:34px}
 .review-metric b{font-size:32px;letter-spacing:-.04em;font-weight:800;display:block;line-height:1}
 .review-metric b em{color:var(--cyan);font-style:normal}
 .review-metric span{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-top:8px}
 .review-summary .btn{margin-inline-start:auto}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;align-items:stretch}
-.shot{background:#fff;color:#1f2836;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;font-family:"Archivo",system-ui,sans-serif;text-align:left}
-html[data-theme="light"] .shot{box-shadow:0 20px 48px rgba(80,65,35,.2);border:1px solid rgba(29,27,22,.1)}
-.shot-bar{display:flex;align-items:center;gap:7px;background:#f0f0f0;border-bottom:1px solid #e2e5e8;padding:11px 16px}
-.shot-bar i{width:11px;height:11px;border-radius:50%;flex:none}
-.shot-url{margin-left:10px;background:#fff;border:1px solid #e2e5e8;border-radius:999px;padding:4px 14px;font-size:11px;color:#5b6b7c;font-family:"JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot-body{padding:26px 28px 24px;display:flex;flex-direction:column;flex:1}
-.shot-brand{font-size:17px;font-weight:900;letter-spacing:-.03em;color:#0e1724}
-.shot-brand em{font-style:normal;color:#29b2fe}
-.shot-kind{font-size:10px;font-weight:700;letter-spacing:.16em;color:#7a8794;margin-top:18px;text-transform:uppercase}
-.shot-stars{display:flex;align-items:center;gap:12px;margin-top:10px}
-.shot-stars .stars{color:#ff9100;font-size:24px;letter-spacing:3px;line-height:1}
-.shot-stars b{font-size:20px;font-weight:800;color:#0e1724}
-.shot blockquote{margin:16px 0 0;font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.015em;color:#1f2836}
-.shot-ar{display:none;margin:14px 0 0;padding-top:14px;border-top:1px solid #e8ebee;font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;line-height:1.95;color:#4c5a68;text-align:right}
-html[lang="ar"] .shot-ar{display:block}
-.shot-project{margin-top:auto;padding-top:24px}
-.shot-project small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:#7a8794;text-transform:uppercase}
-.shot-project b{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#0277bd;font-weight:700}
-.shot-foot{margin-top:18px;padding-top:16px;border-top:1px solid #e8ebee;font-size:12px;color:#7a8794;display:flex;align-items:center;gap:8px}
-.shot-foot .tick{width:18px;height:18px;border-radius:50%;background:#5dc26a;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
-.trust-checked{margin:20px 4px 0;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--faint)}
-@media(max-width:860px){.shots{grid-template-columns:1fr}}
+.review-slider{max-width:840px;margin:24px auto 0}
+.review-track{display:grid;gap:18px}
+.review-slider.is-on .review-viewport{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.review-slider.is-on .review-viewport:active{cursor:grabbing}
+.review-slider.is-on .review-track{display:flex;gap:0;align-items:stretch;transition:transform .65s cubic-bezier(.22,.8,.25,1);will-change:transform}
+.review-track.dragging,.review-track.no-anim{transition:none!important}
+.review-slider.is-on .review-slide{flex:0 0 100%;min-width:0;padding:2px;display:flex}
+.review-card{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 40px 30px;min-height:334px}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+.review-kind{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+.review-stars{display:flex;align-items:center;gap:12px}
+.review-stars .stars{color:var(--cyan);font-size:22px;letter-spacing:3px;line-height:1}
+.review-stars b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.review-card blockquote{margin:30px 0 0;font-family:"Archivo",system-ui,sans-serif;font-size:clamp(24px,3.2vw,34px);line-height:1.32;font-weight:700;letter-spacing:-.03em;color:var(--text)}
+.review-ar{display:none;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);font-family:"Noto Kufi Arabic",sans-serif;font-size:16px;line-height:1.95;color:var(--muted);text-align:right}
+html[lang="ar"] .review-ar{display:block}
+.review-project{margin-top:auto;padding-top:34px}
+.review-project small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.review-project b{display:block;margin-top:7px;font-family:"Archivo",system-ui,sans-serif;font-size:15.5px;line-height:1.55;color:var(--text);font-weight:600}
+.review-foot{margin-top:20px;padding-top:17px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;align-items:center;gap:8px}
+.review-foot .tick{width:18px;height:18px;border-radius:50%;background:var(--cyan-dim);color:var(--cyan);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.review-controls{display:none}
+.review-slider.is-on .review-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:0 2px}
+.review-arrow{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;transition:border-color .2s,color .2s,background .2s,transform .15s}
+.review-arrow:hover{border-color:var(--cyan);color:var(--cyan)}
+.review-arrow:active{transform:scale(.94)}
+.review-arrow svg{width:18px;height:18px;display:block}
+html[dir="rtl"] .review-arrow svg{transform:scaleX(-1)}
+.review-dots{display:flex;gap:2px;align-items:center;justify-content:center;flex-wrap:wrap}
+.review-dots button{width:36px;height:36px;min-height:36px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.review-dots i{display:block;width:8px;height:8px;border-radius:99px;background:var(--faint);opacity:.55;transition:width .3s,background .3s,opacity .3s}
+.review-dots button:hover i{opacity:1}
+.review-dots button.on i{width:26px;background:var(--cyan);opacity:1}
+.trust-checked{max-width:840px;margin:16px auto 0;padding:0 4px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--faint)}
 @media(max-width:760px){
   .reviews{margin-top:40px}
   .review-summary{padding:24px 22px;gap:20px}
   .review-metric{padding-inline-start:20px}
   .review-summary .btn{margin-inline-start:0}
-  .shot-body{padding:22px 22px 20px}
-  .shot blockquote{font-size:18px}
+  .review-card{padding:28px 24px 24px;min-height:352px}
+  .review-card blockquote{font-size:24px;margin-top:24px}
 }
 
 /* contact */
@@ -813,31 +823,43 @@ html[dir="rtl"] .whatsapp-float svg{transform:none}
         <div class="review-metric"><b dir="ltr">100<em>%</em></b><span>On budget</span></div>
         <a class="btn btn-solid" href="https://www.freelancer.com/u/osamadahi9" target="_blank" rel="noopener noreferrer">See the profile <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="shots">
-        <article class="shot" dir="ltr">
-          <div class="shot-bar" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="shot-url">freelancer.com/u/osamadahi9</span></div>
-          <div class="shot-body">
-            <div class="shot-brand">Freelancer<em>.com</em></div>
-            <div class="shot-kind">Client review</div>
-            <div class="shot-stars"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>5.0</b></div>
-            <blockquote>“He works very fast and very good technical level! Will hire him again”</blockquote>
-            <p class="shot-ar" dir="rtl" lang="ar">«يعمل بسرعة كبيرة وبمستوى تقني جيد جداً! سأوظّفه مرة أخرى»</p>
-            <div class="shot-project"><small>Project</small><b>play mp4 movie in Xcode project</b></div>
-            <div class="shot-foot"><span class="tick" aria-hidden="true">✓</span> via Freelancer.com</div>
+      <!-- Reviews slider: to add a review later, copy one .review-slide
+           block inside .review-track — dots, arrows, swipe and
+           auto-advance pick it up automatically. -->
+      <div class="review-slider" id="reviewSlider" role="region" aria-roledescription="carousel" aria-label="Client reviews">
+        <div class="review-viewport">
+          <div class="review-track">
+            <div class="review-slide">
+              <article class="review-card">
+                <div class="review-top">
+                  <span class="review-kind">Client review</span>
+                  <span class="review-stars" dir="ltr"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>5.0</b></span>
+                </div>
+                <blockquote dir="ltr" lang="en">“He works very fast and very good technical level! Will hire him again”</blockquote>
+                <p class="review-ar" dir="rtl" lang="ar">«يعمل بسرعة كبيرة وبمستوى تقني جيد جداً! سأوظّفه مرة أخرى»</p>
+                <div class="review-project"><small>Project</small><b dir="ltr" lang="en">play mp4 movie in Xcode project</b></div>
+                <div class="review-foot"><span class="tick" aria-hidden="true">✓</span> via Freelancer.com</div>
+              </article>
+            </div>
+            <div class="review-slide">
+              <article class="review-card">
+                <div class="review-top">
+                  <span class="review-kind">Client review</span>
+                  <span class="review-stars" dir="ltr"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>5.0</b></span>
+                </div>
+                <blockquote dir="ltr" lang="en">“Nicely done, and within time alloted.”</blockquote>
+                <p class="review-ar" dir="rtl" lang="ar">«عمل مُتقن، وفي الوقت المحدد.»</p>
+                <div class="review-project"><small>Project</small><b dir="ltr" lang="en">Write me Swift code to compress videos created on the phone</b></div>
+                <div class="review-foot"><span class="tick" aria-hidden="true">✓</span> via Freelancer.com</div>
+              </article>
+            </div>
           </div>
-        </article>
-        <article class="shot" dir="ltr">
-          <div class="shot-bar" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="shot-url">freelancer.com/u/osamadahi9</span></div>
-          <div class="shot-body">
-            <div class="shot-brand">Freelancer<em>.com</em></div>
-            <div class="shot-kind">Client review</div>
-            <div class="shot-stars"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>5.0</b></div>
-            <blockquote>“Nicely done, and within time alloted.”</blockquote>
-            <p class="shot-ar" dir="rtl" lang="ar">«عمل مُتقن، وفي الوقت المحدد.»</p>
-            <div class="shot-project"><small>Project</small><b>Write me Swift code to compress videos created on the phone</b></div>
-            <div class="shot-foot"><span class="tick" aria-hidden="true">✓</span> via Freelancer.com</div>
-          </div>
-        </article>
+        </div>
+        <div class="review-controls">
+          <button type="button" class="review-arrow" data-review-prev aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+          <div class="review-dots"></div>
+          <button type="button" class="review-arrow" data-review-next aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+        </div>
       </div>
       <p class="trust-checked">From my public Freelancer.com profile, checked 16 December 2026.</p>
     </div>
@@ -1478,6 +1500,7 @@ var AR_TEXT={
 "See the profile":"شاهد الملف الشخصي",
 "From my public Freelancer.com profile, checked 16 December 2026.":"من ملفي العام على Freelancer.com، تم التحقق في 16 ديسمبر 2026.",
 "On time":"في الموعد","On budget":"ضمن الميزانية",
+"Client review":"رأي عميل","Project":"المشروع","via Freelancer.com":"عبر Freelancer.com",
 "Reviews — Freelancer.com rating":"آراء العملاء — تقييم Freelancer.com",
 "06 — CONTACT":"06 — تواصل","remote · Gulf hours":"عن بُعد · بتوقيت الخليج",
 "Have an app":"هل لديك تطبيق","in":"في","mind?":"ذهنك؟",
@@ -1517,7 +1540,7 @@ var textRecs=new WeakMap(),attrRecs=new WeakMap(),translatedNodes=new Set(),tran
 function normText(s){return String(s).replace(/\s+/g," ").trim()}
 function textExcluded(node){
   var p=node.parentElement;
-  return !p||!!p.closest("#phoneScreen,.terminal,.mini .code,.shot,script,style,.lang-toggle,[data-ar-html]");
+  return !p||!!p.closest("#phoneScreen,.terminal,.mini .code,script,style,.lang-toggle,[data-ar-html]");
 }
 function translateTextNode(node){
   if(textExcluded(node))return;
@@ -1607,6 +1630,123 @@ if("MutationObserver" in window){
   }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
 }
 
+
+/* ---------- client reviews slider ---------- */
+/* One card at a time: swipe / drag, arrows, dots, arrow keys, and a
+   gentle auto-advance that pauses on hover, focus or any manual move.
+   Dots are built from the slides, so new .review-slide cards just work. */
+var reviewSlider=$("#reviewSlider");
+if(reviewSlider){
+  var rView=$(".review-viewport",reviewSlider),rTrack=$(".review-track",reviewSlider),
+      rSlides=$$(".review-slide",rTrack),rDotsWrap=$(".review-dots",reviewSlider),
+      rPrev=$("[data-review-prev]",reviewSlider),rNext=$("[data-review-next]",reviewSlider),
+      rIndex=0,rTimer=null,rResume=null,rHover=false,rFocus=false,
+      rInView=!("IntersectionObserver" in window),rDrag=null;
+  var rDots=rSlides.map(function(_,i){
+    var b=document.createElement("button");
+    b.type="button";b.innerHTML="<i></i>";
+    b.addEventListener("click",function(){rGo(i,true)});
+    rDotsWrap.appendChild(b);return b;
+  });
+  if(rSlides.length>1)reviewSlider.classList.add("is-on");
+  function rRTL(){return document.documentElement.dir==="rtl"}
+  function rLabels(){
+    var ar=LANG==="ar";
+    reviewSlider.setAttribute("aria-label",ar?"آراء العملاء":"Client reviews");
+    rPrev.setAttribute("aria-label",ar?"الرأي السابق":"Previous review");
+    rNext.setAttribute("aria-label",ar?"الرأي التالي":"Next review");
+    rDots.forEach(function(b,i){b.setAttribute("aria-label",(ar?"عرض الرأي ":"Show review ")+(i+1))});
+  }
+  function rRender(offset){
+    /* in RTL the track runs right-to-left, so the slide shift flips sign */
+    var x=(rRTL()?1:-1)*rIndex*100;
+    rTrack.style.transform="translateX(calc("+x+"% + "+(offset||0)+"px))";
+    rSlides.forEach(function(sl,i){
+      sl.classList.toggle("on",i===rIndex);
+      if(i===rIndex)sl.removeAttribute("aria-hidden");else sl.setAttribute("aria-hidden","true");
+    });
+    rDots.forEach(function(b,i){
+      b.classList.toggle("on",i===rIndex);
+      if(i===rIndex)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+    });
+  }
+  function rStop(){if(rTimer){clearInterval(rTimer);rTimer=null}}
+  function rStart(){
+    rStop();
+    if(reduced||rSlides.length<2||rHover||rFocus||rDrag||!rInView||document.hidden)return;
+    rTimer=setInterval(function(){rGo(rIndex+1,false)},7000);
+  }
+  function rPauseAWhile(){
+    rStop();clearTimeout(rResume);
+    rResume=setTimeout(rStart,12000);
+  }
+  function rGo(i,manual){
+    rIndex=((i%rSlides.length)+rSlides.length)%rSlides.length;
+    rRender();
+    if(manual)rPauseAWhile();
+  }
+  rPrev.addEventListener("click",function(){rGo(rIndex-1,true)});
+  rNext.addEventListener("click",function(){rGo(rIndex+1,true)});
+  reviewSlider.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+    e.preventDefault();
+    var forward=(e.key==="ArrowRight")!==rRTL();
+    rGo(rIndex+(forward?1:-1),true);
+  });
+  reviewSlider.addEventListener("mouseenter",function(){rHover=true;rStop()});
+  reviewSlider.addEventListener("mouseleave",function(){rHover=false;rStart()});
+  reviewSlider.addEventListener("focusin",function(){rFocus=true;rStop()});
+  reviewSlider.addEventListener("focusout",function(e){
+    if(!reviewSlider.contains(e.relatedTarget)){rFocus=false;rStart()}
+  });
+  /* swipe / drag (touch-action:pan-y keeps vertical page scroll native) */
+  rView.addEventListener("pointerdown",function(e){
+    if(rSlides.length<2||(e.pointerType==="mouse"&&e.button!==0))return;
+    rDrag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,moved:false};
+    rStop();clearTimeout(rResume);
+  });
+  rView.addEventListener("pointermove",function(e){
+    if(!rDrag||e.pointerId!==rDrag.id)return;
+    var dx=e.clientX-rDrag.x,dy=e.clientY-rDrag.y;
+    if(!rDrag.moved){
+      if(Math.abs(dx)<7)return;
+      if(Math.abs(dx)<Math.abs(dy)){rDrag=null;rStart();return}
+      rDrag.moved=true;rTrack.classList.add("dragging");
+      try{rView.setPointerCapture(e.pointerId)}catch(_){}
+    }
+    rDrag.dx=dx;rRender(dx);
+  });
+  function rEndDrag(e){
+    if(!rDrag||e.pointerId!==rDrag.id)return;
+    var d=rDrag;rDrag=null;
+    rTrack.classList.remove("dragging");
+    void rTrack.offsetWidth; /* let the transition apply to the settle */
+    if(!d.moved){rStart();return}
+    var limit=Math.min(64,rView.clientWidth*.16);
+    if(Math.abs(d.dx)>limit){
+      var forward=rRTL()?d.dx>0:d.dx<0;
+      rGo(rIndex+(forward?1:-1),true);
+    }else{rRender();rPauseAWhile()}
+  }
+  rView.addEventListener("pointerup",rEndDrag);
+  rView.addEventListener("pointercancel",rEndDrag);
+  /* language flip: relabel and re-seat the track without a long slide */
+  if("MutationObserver" in window){
+    new MutationObserver(function(){
+      rLabels();
+      rTrack.classList.add("no-anim");rRender();
+      void rTrack.offsetWidth;rTrack.classList.remove("no-anim");
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      rInView=es[0].isIntersecting;
+      if(rInView)rStart();else rStop();
+    },{threshold:.25}).observe(reviewSlider);
+  }
+  document.addEventListener("visibilitychange",function(){if(document.hidden)rStop();else rStart()});
+  rLabels();rRender();rStart();
+}
 
 /* ---------- reveal + scrollspy + terminal start ---------- */
 if("IntersectionObserver" in window&&!reduced){
