@@ -72,7 +72,7 @@ html[data-theme="light"] .hero::before{background:radial-gradient(720px 560px at
 .identity .avatar{width:50px;height:50px;font-size:21px}
 .identity .n{font-family:var(--mono);font-size:13px}
 .identity .r{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:3px}
-h1{margin:0;font-size:clamp(54px,7.4vw,98px);line-height:.94;letter-spacing:-.055em;font-weight:800}
+h1{margin:0;font-size:clamp(42px,6.2vw,82px);line-height:.98;letter-spacing:-.055em;font-weight:800}
 h1 .accent,h2 .accent{color:var(--cyan);font-style:italic;position:relative;white-space:nowrap}
 h1 .accent svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.14em}
 .lede{margin:34px 0 0;max-width:540px;font-size:17.5px;line-height:1.65;color:var(--muted)}
@@ -162,8 +162,11 @@ section.block{padding:120px 0 40px;position:relative}
 .eyebrow .count{color:var(--faint);letter-spacing:.05em}
 h2{margin:26px 0 0;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.05em;font-weight:800}
 .sec-lede{margin:24px 0 0;max-width:560px;color:var(--muted);font-size:16.5px;line-height:1.65}
-.reveal{opacity:.18;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:.12;transform:translateY(48px) scale(.975);filter:blur(7px)}
+body .reveal{transition:opacity .95s ease var(--reveal-delay,0ms),transform 1.08s cubic-bezier(.16,1,.3,1) var(--reveal-delay,0ms),filter .95s ease var(--reveal-delay,0ms)}
+h2.reveal:not(.in){transform:translateX(-38px)}
+html[dir="rtl"] h2.reveal:not(.in){transform:translateX(38px)}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
 
 /* selected work */
 .work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:48px}
@@ -392,7 +395,7 @@ body.inspect .debug-ribbon{display:block}
   .wrap{padding:0 20px}
   .hero{padding:118px 0 56px}
   .hero-grid{grid-template-columns:1fr;gap:56px}
-  h1{font-size:clamp(50px,14.5vw,72px)}
+  h1{font-size:clamp(38px,11.5vw,58px)}
   .lede{font-size:16px}
   .hint{display:none}
   .chip-float{width:46px;height:46px;border-radius:13px;font-size:10px}
@@ -438,7 +441,7 @@ body.inspect .debug-ribbon{display:block}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none;filter:none}
 }
 
 /* language toggle + Arabic (RTL) */
@@ -449,7 +452,7 @@ body.inspect .debug-ribbon{display:block}
 .lang-toggle .lang-ar{font-family:"Noto Kufi Arabic",var(--sans)}
 html[lang="ar"]{--sans:"Noto Kufi Arabic","Archivo",system-ui,sans-serif;--mono:"Noto Kufi Arabic","JetBrains Mono",ui-monospace,monospace}
 html[lang="ar"] *{letter-spacing:0!important}
-html[lang="ar"] h1{font-size:clamp(38px,4.8vw,66px);line-height:1.22}
+html[lang="ar"] h1{font-size:clamp(32px,4.2vw,58px);line-height:1.3}
 html[lang="ar"] h2{font-size:clamp(36px,4.8vw,64px);line-height:1.22}
 html[lang="ar"] .contact h2{font-size:clamp(44px,7vw,94px)}
 html[lang="ar"] h1 .accent,html[lang="ar"] h2 .accent{font-style:normal}
@@ -465,11 +468,15 @@ html[dir="rtl"] .timeline::before{left:auto;right:179px}
 html[dir="rtl"] .exp-row::before{left:auto;right:173px}
 html[dir="rtl"] .contact-method:hover{transform:translateX(-4px)}
 html[dir="rtl"] .hint{left:auto;right:4%;transform:rotate(3deg)}
+html[dir="rtl"] .whatsapp-float{right:auto;left:22px;direction:ltr}
+html[dir="rtl"] .whatsapp-float svg{transform:none}
+.contact-method[href^="https://wa.me"] b{direction:ltr;unicode-bidi:isolate;text-align:start}
 @media(max-width:1180px){.nav-clock{display:none}}
 @media(max-width:760px){
   html[dir="rtl"] .timeline::before{left:auto;right:7px}
   html[dir="rtl"] .exp-row{padding:32px 36px 32px 2px}
   html[dir="rtl"] .exp-row::before{left:auto;right:1px}
+  html[dir="rtl"] .whatsapp-float{right:auto;left:16px}
 }
 @media(max-width:540px){
   .nav{gap:6px;padding:7px 8px}
@@ -513,8 +520,8 @@ html[dir="rtl"] .hint{left:auto;right:4%;transform:rotate(3deg)}
           <span class="r" style="display:block">Mobile Developer · working remotely</span>
         </span>
       </div>
-      <h1>Clean code.<br>Real apps.<br><span class="accent">Shipped<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 80 2, 210 2, 297 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>.</span></h1>
-      <p class="lede">I build <b>Flutter and iOS apps</b> and web pages, and <b>AI automations with n8n</b> that connect tools and cut repetitive work. More than five years of mobile work, published apps, and Arabic-first interfaces that handle RTL properly.</p>
+      <h1>I turn ideas<br>into solutions<br><span class="accent">people pay for.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 80 2, 210 2, 297 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <p class="lede">Give me the problem, and I'll hand you the product: the scope, the architecture, the apps, the payments, and the release button. Seven years of Flutter and Swift, from idea to launch — I turn complex challenges into smart digital solutions.</p>
       <div class="cta-row">
         <a class="btn btn-solid" href="#work">See what I build <span aria-hidden="true">↘</span></a>
         <a class="btn btn-ghost" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
@@ -597,8 +604,8 @@ html[dir="rtl"] .hint{left:auto;right:4%;transform:rotate(3deg)}
 <!-- STATS -->
 <div class="stats" data-component="Stats strip">
   <div class="wrap stats-grid">
-    <div class="stat reveal"><b>5<em>+</em></b><span>YEARS BUILDING<br>MOBILE APPS</span></div>
-    <div class="stat reveal"><b>3</b><span>PLATFORMS — IOS,<br>ANDROID &amp; WEB</span></div>
+    <div class="stat reveal"><b>7</b><span>YEARS BUILDING<br>MOBILE APPS</span></div>
+    <div class="stat reveal"><b>5</b><span>PLATFORMS</span></div>
     <div class="stat reveal"><b>AR<em>/</em>EN</b><span>ARABIC-FIRST, RTL DONE<br>PROPERLY · ENGLISH TOO</span></div>
     <div class="stat reveal"><b>100<em>%</em></b><span>REMOTE — FULL-TIME<br>OR PART-TIME</span></div>
   </div>
@@ -773,7 +780,7 @@ html[dir="rtl"] .hint{left:auto;right:4%;transform:rotate(3deg)}
     <footer>
       <div class="foot">
         <span>© <span id="year"></span> OSAMA — FLUTTER · IOS · WEB · AI AUTOMATION</span>
-        <span class="ar" style="font-size:13px">صُنع عن بُعد، بعناية</span>
+        <span style="font-size:12px">Made with love ❤️</span>
         <span class="foot-links">
           <a href="mailto:osamaabudahi99@gmail.com" style="overflow-wrap:anywhere">osamaabudahi99@gmail.com</a>
           <a href="https://wa.me/972567803160" target="_blank" rel="noopener noreferrer">WhatsApp +972 56 780 3160 ↗</a>
@@ -1133,8 +1140,8 @@ var COMMANDS={
     ? "الأوامر المتاحة:\n  <span class='cy'>stack</span>         الأدوات التي أعمل بها يومياً\n  <span class='cy'>services</span>      ما أستطيع بناءه لك\n  <span class='cy'>experience</span>    أين عملت\n  <span class='cy'>availability</span>  متى وكيف أستطيع البدء\n  <span class='cy'>arabic</span>        RTL بشكل صحيح\n  <span class='cy'>contact</span>       كيف تصل إليّ\n  <span class='cy'>clear</span>         مسح الشاشة"
     : "available commands:\n  <span class='cy'>stack</span>         tools I work in daily\n  <span class='cy'>services</span>      what I can build for you\n  <span class='cy'>experience</span>    where I have worked\n  <span class='cy'>availability</span>  when and how I can start\n  <span class='cy'>arabic</span>        RTL, properly\n  <span class='cy'>contact</span>       how to reach the brief\n  <span class='cy'>clear</span>         clean slate"},
   stack:function(){return LANG==="ar"
-    ? "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   سير عمل ذكاء اصطناعي · n8n · تكاملات\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ معظم أدوات الجوال، بخبرة أكثر من 5 سنوات</span>"
-    : "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   AI workflows · n8n · integrations\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ most of the mobile toolbox, 5+ years in</span>"},
+    ? "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   سير عمل ذكاء اصطناعي · n8n · تكاملات\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ معظم أدوات الجوال، بخبرة 7 سنوات</span>"
+    : "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   AI workflows · n8n · integrations\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ most of the mobile toolbox, 7 years in</span>"},
   services:function(){
     if(LANG==="ar")return "  <span class='yl'>01</span>  تطبيقات Flutter <span class='dim'>— iOS · أندرويد · كود واحد</span>\n  <span class='yl'>02</span>  تطبيقات iOS <span class='dim'>— iPhone · iPad · App Store</span>\n  <span class='yl'>03</span>  صفحات ويب <span class='dim'>— صفحات هبوط · معارض أعمال</span>\n  <span class='yl'>04</span>  أتمتة الذكاء الاصطناعي وn8n <span class='dim'>— n8n · سير عمل · تكاملات</span>\n<span class='dim'>ارجع إلى 01 — الأعمال واضغط هاتفاً لعرض التفاصيل</span>";
     return SERVICES.map(function(s,i){return "  <span class='yl'>0"+(i+1)+"</span>  "+s.name+" <span class='dim'>— "+s.tag+"</span>"}).join("\n")+"\n<span class='dim'>scroll up to 01 — WORK and tap a phone for detail</span>"},
@@ -1259,11 +1266,8 @@ var AR_TEXT={
 "Open menu":"فتح القائمة","Menu":"القائمة",
 "Toggle light and dark theme":"تبديل المظهر الفاتح والداكن",
 "Mobile Developer · working remotely":"مطوّر تطبيقات جوال · أعمل عن بُعد",
-"Clean code.":"كود نظيف.","Real apps.":"تطبيقات حقيقية.","Shipped":"منشورة",
-"I build":"أبني","Flutter and iOS apps":"تطبيقات Flutter وiOS",
-"and web pages, and":"وصفحات ويب،",
-"AI automations with n8n":"وأتمتة بالذكاء الاصطناعي باستخدام n8n",
-"that connect tools and cut repetitive work. More than five years of mobile work, published apps, and Arabic-first interfaces that handle RTL properly.":"تربط الأدوات وتقلّل العمل المتكرر. أكثر من خمس سنوات من العمل في تطبيقات الجوال، وتطبيقات منشورة، وواجهات عربية أولاً تتعامل مع RTL بشكل صحيح.",
+"I turn ideas":"أحوّل الأفكار","into solutions":"إلى حلول","people pay for.":"يدفع الناس مقابلها.",
+"Give me the problem, and I'll hand you the product: the scope, the architecture, the apps, the payments, and the release button. Seven years of Flutter and Swift, from idea to launch — I turn complex challenges into smart digital solutions.":"أعطني المشكلة، وسأسلّمك المنتج: النطاق، والمعمارية، والتطبيقات، والمدفوعات، وزر الإطلاق. سبع سنوات مع Flutter وSwift، من الفكرة إلى الإطلاق — أحوّل التحديات المعقدة إلى حلول رقمية ذكية.",
 "See what I build":"شاهد ما أبنيه","Start a project":"ابدأ مشروعاً","Start a project ↗":"ابدأ مشروعاً ↗",
 "AVAILABLE — FULL-TIME OR PART-TIME":"متاح — دوام كامل أو جزئي",
 "this phone works.":"هذا الهاتف يعمل فعلاً.",
@@ -1273,7 +1277,7 @@ var AR_TEXT={
 "Unlock the phone":"فتح قفل الهاتف",
 "🔒 locked":"🔒 مقفل","🔓 open":"🔓 مفتوح","◎ inspect":"◎ فحص",
 "YEARS BUILDING":"سنوات في بناء","MOBILE APPS":"تطبيقات الجوال",
-"PLATFORMS — IOS,":"منصات — iOS،","ANDROID & WEB":"أندرويد وويب",
+"PLATFORMS":"منصات",
 "ARABIC-FIRST, RTL DONE":"العربية أولاً، وRTL","PROPERLY · ENGLISH TOO":"بشكل صحيح · والإنجليزية أيضاً",
 "REMOTE — FULL-TIME":"عن بُعد — دوام كامل","OR PART-TIME":"أو جزئي",
 "AI AUTOMATION":"أتمتة ذكاء اصطناعي","WEB":"ويب","REMOTE":"عن بُعد",
@@ -1397,7 +1401,7 @@ var AR_TEXT={
 "Opening your email app…":"جارٍ فتح تطبيق البريد…",
 "OSAMA — FLUTTER · IOS · WEB · AI AUTOMATION":"أسامة — Flutter · iOS · ويب · أتمتة بالذكاء الاصطناعي",
 "WhatsApp +972 56 780 3160 ↗":"واتساب ⁦+972 56 780 3160⁩ ↗",
-"BACK TO TOP ↑":"العودة للأعلى ↑",
+"BACK TO TOP ↑":"العودة للأعلى ↑","Made with love ❤️":"صُنع بحب ❤️",
 "Chat with Osama on WhatsApp":"تحدّث مع أسامة على واتساب","Chat on WhatsApp":"محادثة على واتساب",
 "Menu and command palette":"القائمة ولوحة الأوامر",
 "Jump to a section, or run a command…":"انتقل إلى قسم، أو شغّل أمراً…",
@@ -1516,9 +1520,17 @@ if("MutationObserver" in window){
 
 /* ---------- reveal + scrollspy + terminal start ---------- */
 if("IntersectionObserver" in window&&!reduced){
+  [".stats-grid",".work-grid",".svc-grid",".timeline",".contact-grid"].forEach(function(sel){
+    var g=$(sel);if(!g)return;
+    $$(":scope > .reveal",g).forEach(function(el,i){el.style.setProperty("--reveal-delay",(i*95)+"ms")});
+  });
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
-  },{threshold:.12});
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var el=en.target;el.classList.add("in");io.unobserve(el);
+      setTimeout(function(){el.classList.remove("reveal","in");el.style.removeProperty("--reveal-delay")},1750);
+    });
+  },{threshold:.08,rootMargin:"0px 0px 40px 0px"});
   $$(".reveal").forEach(function(el){io.observe(el)});
   var spy=new IntersectionObserver(function(es){
     es.forEach(function(en){
