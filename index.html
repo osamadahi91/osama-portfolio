@@ -228,19 +228,34 @@ h2{margin:26px 0 0;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spaci
 
 /* process */
 .pipeline{margin-top:64px}
-.pipe-track{height:3px;background:var(--line);border-radius:99px;position:relative;margin:0 6px 34px}
-.pipe-fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--teal),var(--cyan));border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.25,1)}
-.pipe-fill::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.pipe-track{height:4px;background:var(--line);border-radius:99px;position:relative;margin:0 6px 38px}
+.pipe-fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--teal),var(--cyan));border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.25,1)}
+.pipe-fill::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:15px;height:15px;border-radius:50%;background:var(--cyan);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--cyan),0 0 22px rgba(31,200,232,.65)}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.step{text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;color:var(--text);transition:.3s;min-height:210px;display:flex;flex-direction:column}
+.step{position:relative;overflow:hidden;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;color:var(--text);min-height:214px;display:flex;flex-direction:column;scroll-margin-top:118px;
+  transition:transform .55s cubic-bezier(.2,.8,.25,1),border-color .35s,background .35s,box-shadow .45s}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--teal),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.step.done::before{transform:scaleX(1);opacity:.38}
+.step.on::before{transform:scaleX(1);transition:transform 2.95s linear}
 .step:hover{border-color:var(--faint)}
-.step.on{background:var(--surface2);border-color:var(--cyan);box-shadow:0 18px 44px rgba(0,0,0,.22);transform:translateY(-6px)}
-.step .num{font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between}
+.step.on{background:var(--surface2);border-color:var(--cyan);box-shadow:0 22px 50px rgba(0,0,0,.26),0 0 0 1px var(--cyan-dim);transform:translateY(-8px)}
+.step .num{font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;align-items:center;min-height:22px}
 .step.on .num{color:var(--cyan)}
-.step h3{margin:38px 0 0;font-size:19px;letter-spacing:-.03em}
+.step [data-check]{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;transition:background .3s,color .3s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.step.done [data-check]{background:var(--cyan-dim);color:var(--cyan)}
+.step.on [data-check]{background:var(--green);color:#06251a;transform:scale(1.08)}
+.step h3{margin:36px 0 0;font-size:19px;letter-spacing:-.03em;transition:color .3s}
 .step p{margin:9px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
 .step .st{margin-top:auto;padding-top:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint)}
 .step.on .st{color:var(--green)}
+.process-controls{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+.process-status{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin-inline-end:auto}
+.process-status b{color:var(--cyan);font-weight:700}
+.step-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 17px;font-size:12.5px;font-weight:700;min-height:42px;transition:border-color .2s,color .2s,background .2s,transform .15s}
+.step-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.step-btn:active{transform:scale(.97)}
+.step-btn.primary{background:var(--pill);color:var(--pill-text);border-color:transparent}
+.step-btn.primary:hover{color:var(--pill-text)}
 
 /* terminal */
 .terminal{margin-top:56px;background:#0c0d0c;border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);color:#e8e6df}
@@ -259,20 +274,24 @@ h2{margin:26px 0 0;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spaci
 .cmd-chips button{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;min-height:40px;transition:.2s}
 .cmd-chips button:hover{color:var(--cyan);border-color:var(--cyan)}
 
-/* changelog */
-.log{margin-top:56px;border-top:1px solid var(--line)}
-.log-row{display:grid;grid-template-columns:130px 1fr 1.2fr;gap:28px;padding:34px 4px;border-bottom:1px solid var(--line);align-items:start;transition:background .2s}
-.log-row:hover{background:var(--surface)}
-.ver{font-family:var(--mono);font-size:11px;color:var(--cyan);border:1px solid var(--cyan-dim);background:var(--cyan-dim);padding:6px 11px;border-radius:999px;width:max-content}
-.log-row h3{margin:2px 0 0;font-size:21px;letter-spacing:-.03em}
-.log-row p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
-.log-row .tags{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:10px;letter-spacing:.05em}
+/* experience */
+.timeline{margin-top:60px;position:relative;border-top:1px solid var(--line)}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:179px;width:1px;background:var(--line)}
+.exp-row{display:grid;grid-template-columns:150px 1fr 1.12fr;gap:42px;padding:40px 4px;border-bottom:1px solid var(--line);align-items:start;position:relative;transition:background .25s}
+.exp-row:hover{background:var(--surface)}
+.exp-row::before{content:"";position:absolute;left:173px;top:47px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);z-index:1}
+.exp-row.current::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px rgba(53,208,127,.14)}
+.exp-date{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.03em;padding-top:7px;line-height:1.6}
+.exp-date small{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:9px;letter-spacing:.14em;color:var(--green)}
+.exp-row h3{margin:0;font-size:29px;letter-spacing:-.04em;line-height:1.1}
+.exp-role{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em;line-height:1.8;margin-top:12px;text-transform:uppercase}
+.exp-row p{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.75;max-width:470px}
 
 /* contact */
 .contact{padding:140px 0 0;position:relative;overflow:clip}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 480px at 50% 108%,rgba(13,110,122,.45),transparent 68%);pointer-events:none}
 .contact h2{font-size:clamp(52px,8.4vw,116px)}
-.contact-grid{position:relative;display:grid;grid-template-columns:1fr;gap:22px;margin-top:60px}
+.contact-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;margin-top:60px;align-items:start}
 .panel{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:30px;backdrop-filter:blur(14px)}
 .panel .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cyan);display:flex;gap:9px;align-items:center}
 .panel h3{margin:16px 0 0;font-size:25px;letter-spacing:-.035em;line-height:1.15}
@@ -296,6 +315,33 @@ footer{position:relative;margin-top:110px;border-top:1px solid var(--line);paddi
 .foot-links{display:flex;gap:6px;flex-wrap:wrap}
 .foot-links a{color:var(--muted);text-decoration:none;padding:10px 6px}
 .foot-links a:hover{color:var(--cyan)}
+
+
+.contact-methods{margin-top:20px}
+.contact-method{display:flex;align-items:center;gap:16px;padding:17px 2px;border-top:1px solid var(--line);text-decoration:none;min-height:82px;transition:transform .22s,color .22s}
+.contact-method:last-child{border-bottom:1px solid var(--line)}
+.contact-method:hover{transform:translateX(4px);color:var(--cyan)}
+.method-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;flex:none;font-family:var(--mono);font-size:13px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.method-ic svg{width:23px;height:23px;display:block}
+.contact-method small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint)}
+.contact-method b{display:block;margin-top:5px;font-size:15.5px;letter-spacing:-.015em;overflow-wrap:anywhere;line-height:1.35}
+.contact-method .go{margin-inline-start:auto;width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:14px;transition:.2s}
+.contact-method:hover .go{background:var(--cyan-dim);color:var(--cyan);border-color:transparent}
+.email-form{margin-top:24px;display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.field input,.field textarea{width:100%;margin-top:8px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--text);font-family:var(--sans);font-size:15px;min-height:52px;outline:0;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:140px;resize:vertical;line-height:1.65}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-dim)}
+.form-note{margin:0!important;font-size:12.5px!important;line-height:1.65!important;color:var(--muted)}
+.email-submit{justify-content:center;width:100%;font-family:var(--sans)}
+.form-status{font-family:var(--mono);font-size:11px;color:var(--green);min-height:16px;margin:0!important}
+.whatsapp-float{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:65;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.whatsapp-float::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.42);animation:waPulse 2.8s infinite;pointer-events:none}
+@keyframes waPulse{70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.whatsapp-float:hover{transform:translateY(-3px)}
+.whatsapp-float svg{width:31px;height:31px;display:block;position:relative}
 
 /* modal + palette */
 .scrim{position:fixed;inset:0;z-index:80;background:rgba(8,8,7,.66);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
@@ -339,6 +385,7 @@ body.inspect .debug-ribbon{display:block}
   .steps{grid-template-columns:repeat(2,1fr)}
   .step{min-height:180px}
   .work-card,.work-card.wide{grid-column:span 3}
+  .contact-grid{grid-template-columns:1fr}
 }
 @media(min-width:1021px){.nav .spacer{display:none}}
 @media(max-width:760px){
@@ -362,7 +409,19 @@ body.inspect .debug-ribbon{display:block}
   .dots{margin-top:14px}.svc-meta{margin-top:16px}
   .steps{grid-template-columns:1fr}
   .step{min-height:0}.step h3{margin-top:20px}
-  .log-row{grid-template-columns:1fr;gap:12px;padding:28px 2px}
+  .timeline{margin-top:44px}
+  .timeline::before{left:7px}
+  .exp-row{grid-template-columns:1fr;gap:10px;padding:32px 2px 32px 36px}
+  .exp-row::before{left:1px;top:38px}
+  .exp-date{padding-top:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .exp-date small{margin-top:0}
+  .exp-row h3{font-size:26px}
+  .exp-role{margin-top:7px}
+  .exp-row p{margin-top:5px}
+  .form-row{grid-template-columns:1fr}
+  .panel{padding:24px 20px}
+  .whatsapp-float{right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:56px;height:56px}
+  .process-status{width:100%;margin-bottom:2px}
   .contact{padding-top:96px}
   .contact-grid{grid-template-columns:1fr}
   .term-body{padding:20px 18px 8px;font-size:12px;min-height:300px}
@@ -395,7 +454,7 @@ body.inspect .debug-ribbon{display:block}
     <a href="#work" data-spy="work">Work</a>
     <a href="#process" data-spy="process">Process</a>
     <a href="#stack" data-spy="stack">Stack</a>
-    <a href="#changelog" data-spy="changelog">Changelog</a>
+    <a href="#experience" data-spy="experience">Experience</a>
     <a href="#contact" data-spy="contact">Contact</a>
   </nav>
   <span class="spacer"></span>
@@ -568,6 +627,12 @@ body.inspect .debug-ribbon{display:block}
     <div class="pipeline reveal" data-component="Pipeline / auto-progress">
       <div class="pipe-track"><div class="pipe-fill" id="pipeFill"></div></div>
       <div class="steps" id="steps"></div>
+      <div class="process-controls">
+        <span class="process-status" id="stepStatus" aria-live="polite"></span>
+        <button class="step-btn" id="stepPause" type="button" aria-pressed="false">Pause</button>
+        <button class="step-btn" id="stepPrev" type="button">← Previous</button>
+        <button class="step-btn primary" id="stepNext" type="button">Next step →</button>
+      </div>
     </div>
   </div>
 </section>
@@ -590,13 +655,29 @@ body.inspect .debug-ribbon{display:block}
   </div>
 </section>
 
-<!-- CHANGELOG -->
-<section class="block" id="changelog">
+<!-- EXPERIENCE -->
+<section class="block" id="experience">
   <div class="wrap">
-    <div class="eyebrow reveal">04 — CHANGELOG <span class="count">capability milestones</span></div>
-    <h2 class="reveal">Five years,<br><span class="accent">version by version.</span></h2>
-    <p class="sec-lede reveal">How the skill set grew — from first screens to published apps and full remote delivery.</p>
-    <div class="log" id="log" data-component="Changelog / timeline"></div>
+    <div class="eyebrow reveal">04 — EXPERIENCE <span class="count">work history</span></div>
+    <h2 class="reveal">Where I&rsquo;ve<br><span class="accent">worked.</span></h2>
+    <p class="sec-lede reveal">Freelance work alongside product teams — iOS, Flutter, automation, and team leadership.</p>
+    <div class="timeline" data-component="Experience / work history">
+      <article class="exp-row current reveal">
+        <div class="exp-date">2019 — Present<small><span class="dot"></span> CURRENT</small></div>
+        <div><h3>Freelancer</h3><div class="exp-role">iOS · Flutter · Automation</div></div>
+        <p>Still working as a freelancer, building iOS and Flutter apps and automation workflows for clients.</p>
+      </article>
+      <article class="exp-row reveal">
+        <div class="exp-date">2020 — 2023</div>
+        <div><h3>HexaCIT</h3><div class="exp-role">iOS · Flutter</div></div>
+        <p>Worked on iOS and Flutter development.</p>
+      </article>
+      <article class="exp-row reveal">
+        <div class="exp-date">2022 — 2023</div>
+        <div><h3>TopProz</h3><div class="exp-role">Flutter · iOS · Team Lead</div></div>
+        <p>Flutter and iOS development, while leading the team.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -607,12 +688,49 @@ body.inspect .debug-ribbon{display:block}
     <h2 class="reveal">Have an app<br>in <span class="accent">mind?</span></h2>
     <div class="contact-grid">
       <div class="panel reveal" data-component="Contact / methods">
-        <div class="hire-links">
-          <a href="mailto:osamaabudahi99@gmail.com"><span class="hic" style="background:#0b6e7d">@</span><span class="mail">osamaabudahi99@gmail.com</span></a>
-          <a href="https://wa.me/972567803160" target="_blank" rel="noopener noreferrer"><span class="hic" style="background:#128c7e">WA</span>WhatsApp +972 56 780 3160</a>
-          <a href="https://www.upwork.com/o/profiles/users/~013734b9661c9cac2f/" target="_blank" rel="noopener noreferrer"><span class="hic" style="background:#108a00">Up</span>Upwork <small>HIRE ME ↗</small></a>
-          <a href="https://www.freelancer.com/u/osamadahi9" target="_blank" rel="noopener noreferrer"><span class="hic" style="background:#1b8fd9">F</span>Freelancer <small>@OSAMADAHI9 ↗</small></a>
+        <div class="k">CONTACT METHODS</div>
+        <h3>Reach me directly.</h3>
+        <div class="contact-methods">
+          <a class="contact-method" href="mailto:osamaabudahi99@gmail.com">
+            <span class="method-ic" style="background:linear-gradient(140deg,#1593a8,#0b5a68)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span><small>EMAIL</small><b>osamaabudahi99@gmail.com</b></span><span class="go" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="https://wa.me/972567803160" target="_blank" rel="noopener noreferrer">
+            <span class="method-ic" style="background:linear-gradient(140deg,#25d366,#128c7e)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+            <span><small>WHATSAPP</small><b>+972 56 780 3160</b></span><span class="go" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="https://www.upwork.com/o/profiles/users/~013734b9661c9cac2f/" target="_blank" rel="noopener noreferrer">
+            <span class="method-ic" style="background:linear-gradient(140deg,#14a800,#108a00)">Up</span>
+            <span><small>UPWORK</small><b>Hire me on Upwork</b></span><span class="go" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-method" href="https://www.freelancer.com/u/osamadahi9" target="_blank" rel="noopener noreferrer">
+            <span class="method-ic" style="background:linear-gradient(140deg,#29b2fe,#1b8fd9)">F</span>
+            <span><small>FREELANCER</small><b>@osamadahi9</b></span><span class="go" aria-hidden="true">↗</span>
+          </a>
         </div>
+      </div>
+      <div class="panel reveal" data-component="Contact / email form">
+        <div class="k">SEND AN EMAIL</div>
+        <h3>Write your message.</h3>
+        <form class="email-form" id="emailForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="mailName">YOUR NAME</label>
+              <input id="mailName" name="name" type="text" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="mailEmail">YOUR EMAIL</label>
+              <input id="mailEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mailMessage">MESSAGE</label>
+            <textarea id="mailMessage" name="message" required placeholder="Tell me about your app or project…"></textarea>
+          </div>
+          <p class="form-note">This opens your own email app with the message addressed to osamaabudahi99@gmail.com and filled in — just press send there.</p>
+          <button class="btn btn-solid email-submit" type="submit">Open email app to send <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
       </div>
     </div>
     <footer>
@@ -631,6 +749,8 @@ body.inspect .debug-ribbon{display:block}
   </div>
 </section>
 </main>
+
+<a class="whatsapp-float" href="https://wa.me/972567803160" target="_blank" rel="noopener noreferrer" aria-label="Chat with Osama on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <!-- MODAL -->
 <div class="scrim" id="modalScrim" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -712,14 +832,6 @@ var STEPS=[
  ["03","Connect","Firebase data and n8n automations wired in, with loading, empty and error states handled.","DATA · AI · N8N"],
  ["04","Test","Real devices, both languages, RTL checked properly. Bugs fixed before users find them.","AR / EN · DEVICES"],
  ["05","Publish","Signed builds, store listings, review handled — then updates after launch.","APP STORE · PLAY"]
-];
-
-var LOG=[
- ["now","Remote, for Gulf teams","Available full-time or part-time, especially for clients and teams in Saudi Arabia, Kuwait, Qatar and Oman. Arabic-first communication, intermediate English.","REMOTE · FULL-TIME / PART-TIME"],
- ["v4.0","Published apps","Apps taken all the way through signing, store listings and review to live releases — and kept updated after launch.","APP STORE · GOOGLE PLAY"],
- ["v3.0","Connected apps","Firebase authentication and data, REST API integration, and clean data layers that keep the UI simple.","FIREBASE · REST · JSON"],
- ["v2.0","Architecture that scales","BLoC state management and clean structure, so apps stay maintainable as features pile up.","BLOC · CLEAN ARCHITECTURE"],
- ["v1.0","Mobile foundations","More than five years across Flutter, iOS and web pages — most of the mobile toolbox, learned by shipping.","FLUTTER · IOS · WEB"]
 ];
 
 /* ---------- clock ---------- */
@@ -824,27 +936,83 @@ $("#tabs").addEventListener("click",function(e){
 
 /* ---------- process ---------- */
 $("#steps").innerHTML=STEPS.map(function(s,i){
-  return '<button class="step" data-step="'+i+'"><span class="num"><span>'+s[0]+' / 05</span><span data-check></span></span><h3>'+s[1]+"</h3><p>"+s[2]+'</p><span class="st">'+s[3]+"</span></button>";
+  return '<button class="step" type="button" data-step="'+i+'" aria-label="Step '+(i+1)+': '+s[1]+'"><span class="num"><span>'+s[0]+' / 05</span><span data-check aria-hidden="true"></span></span><h3>'+s[1]+"</h3><p>"+s[2]+'</p><span class="st">'+s[3]+"</span></button>";
 }).join("");
-var stepI=0,stepTimer=null;
-function setStep(i){
-  stepI=(i+STEPS.length)%STEPS.length;
-  $$(".step").forEach(function(el,j){
+var stepEls=$$(".step"),stepI=0,stepTimer=null,stepPlaying=!reduced,processVisible=false,stepPauseUntil=0;
+function scrollStepIntoView(el){
+  if(!el)return;
+  var r=el.getBoundingClientRect();
+  if(r.top<104||r.bottom>window.innerHeight-20){
+    el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  }
+}
+function setStep(i,scroll){
+  stepI=((i%STEPS.length)+STEPS.length)%STEPS.length;
+  stepEls.forEach(function(el,j){
     el.classList.toggle("on",j===stepI);
+    el.classList.toggle("done",j<stepI);
     $("[data-check]",el).textContent=j<stepI?"✓":(j===stepI?"●":"");
-    $("[data-check]",el).style.color=j<=stepI?"var(--green)":"";
+    if(j===stepI)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");
   });
   $("#pipeFill").style.width=(STEPS.length===1?100:(stepI/(STEPS.length-1))*100)+"%";
+  $("#stepStatus").innerHTML="<b>STEP "+STEPS[stepI][0]+" / 05</b> — "+STEPS[stepI][1].toUpperCase();
+  $("#stepNext").textContent=stepI===STEPS.length-1?"Restart ↺":"Next step →";
+  if(scroll)scrollStepIntoView(stepEls[stepI]);
 }
-function stepLoop(){clearInterval(stepTimer);if(reduced)return;
-  stepTimer=setInterval(function(){if(!document.hidden)setStep(stepI+1)},2600)}
-$$(".step").forEach(function(el){el.addEventListener("click",function(){setStep(+el.dataset.step);stepLoop()})});
-setStep(0);stepLoop();
+function scheduleStep(){
+  clearTimeout(stepTimer);
+  if(reduced||!stepPlaying||!processVisible||document.hidden||stepI>=STEPS.length-1)return;
+  var wait=Math.max(3000,stepPauseUntil-Date.now()+400);
+  stepTimer=setTimeout(function(){
+    if(!processVisible||!stepPlaying||document.hidden)return;
+    setStep(stepI+1,true);scheduleStep();
+  },wait);
+}
+function holdSteps(ms){stepPauseUntil=Date.now()+ms;scheduleStep()}
+stepEls.forEach(function(el){
+  el.addEventListener("click",function(){setStep(+el.dataset.step,true);holdSteps(5000)});
+});
+$("#stepNext").addEventListener("click",function(){setStep(stepI+1,true);holdSteps(5000)});
+$("#stepPrev").addEventListener("click",function(){setStep(stepI-1,true);holdSteps(5000)});
+$("#stepPause").addEventListener("click",function(){
+  stepPlaying=!stepPlaying;
+  this.textContent=stepPlaying?"Pause":"Play";
+  this.setAttribute("aria-pressed",!stepPlaying);
+  if(stepPlaying)scheduleStep();else clearTimeout(stepTimer);
+});
+if(reduced)$("#stepPause").hidden=true;
+/* never fight the visitor's own scrolling: their input holds the autoplay,
+   and while they scroll, the step nearest the middle becomes the active one */
+["wheel","touchmove"].forEach(function(ev){
+  window.addEventListener(ev,function(){if(processVisible)holdSteps(5000)},{passive:true});
+});
+document.addEventListener("keydown",function(e){
+  if(processVisible&&["ArrowDown","ArrowUp","PageDown","PageUp"," "].indexOf(e.key)>-1)holdSteps(5000);
+});
+document.addEventListener("visibilitychange",scheduleStep);
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){
+    es.forEach(function(en){processVisible=en.isIntersecting;if(processVisible)scheduleStep();else clearTimeout(stepTimer)});
+  },{threshold:.12}).observe($(".pipeline"));
+  var stepSpy=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting&&Date.now()<stepPauseUntil)setStep(+en.target.dataset.step,false);
+    });
+  },{rootMargin:"-38% 0px -42% 0px"});
+  stepEls.forEach(function(el){stepSpy.observe(el)});
+}else{processVisible=true}
+setStep(0,false);scheduleStep();
 
-/* ---------- changelog ---------- */
-$("#log").innerHTML=LOG.map(function(r){
-  return '<div class="log-row reveal"><span class="ver">'+esc(r[0])+'</span><h3>'+esc(r[1])+'</h3><div><p>'+esc(r[2])+'</p><div class="tags">'+esc(r[3])+"</div></div></div>";
-}).join("");
+/* ---------- email form (opens the visitor's mail app) ---------- */
+$("#emailForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#mailName").value.trim(),email=$("#mailEmail").value.trim(),message=$("#mailMessage").value.trim();
+  if(!name||!email||!message)return;
+  var subject="Project inquiry from "+name;
+  var body="Hi Osama,\n\n"+message+"\n\n— "+name+"\n"+email;
+  $("#formStatus").textContent="Opening your email app…";
+  window.location.href="mailto:osamaabudahi99@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+});
 
 /* ---------- modal ---------- */
 var lastFocus=null;
@@ -922,13 +1090,13 @@ $("#themeBtn").addEventListener("click",toggleTheme);
 
 /* ---------- terminal ---------- */
 var COMMANDS={
-  help:function(){return "available commands:\n  <span class='cy'>stack</span>         tools I work in daily\n  <span class='cy'>services</span>      what I can build for you\n  <span class='cy'>experience</span>    the short history\n  <span class='cy'>availability</span>  when and how I can start\n  <span class='cy'>arabic</span>        RTL, properly\n  <span class='cy'>contact</span>       how to reach the brief\n  <span class='cy'>clear</span>         clean slate"},
+  help:function(){return "available commands:\n  <span class='cy'>stack</span>         tools I work in daily\n  <span class='cy'>services</span>      what I can build for you\n  <span class='cy'>experience</span>    where I have worked\n  <span class='cy'>availability</span>  when and how I can start\n  <span class='cy'>arabic</span>        RTL, properly\n  <span class='cy'>contact</span>       how to reach the brief\n  <span class='cy'>clear</span>         clean slate"},
   stack:function(){return "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   AI workflows · n8n · integrations\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ most of the mobile toolbox, 5+ years in</span>"},
   services:function(){return SERVICES.map(function(s,i){return "  <span class='yl'>0"+(i+1)+"</span>  "+s.name+" <span class='dim'>— "+s.tag+"</span>"}).join("\n")+"\n<span class='dim'>scroll up to 01 — WORK and tap a phone for detail</span>"},
-  experience:function(){return "more than <span class='yl'>5 years</span> of mobile development\nFlutter and iOS apps, web pages, published apps\nFirebase, REST APIs, BLoC — the daily tools"},
+  experience:function(){return "<span class='cy'>2019 — present</span>  Freelancer <span class='dim'>· iOS · Flutter · automation</span>\n<span class='cy'>2020 — 2023</span>     HexaCIT <span class='dim'>· iOS · Flutter</span>\n<span class='cy'>2022 — 2023</span>     TopProz <span class='dim'>· Flutter · iOS · team lead</span>"},
   availability:function(){return "<span class='p'>● open to work</span>\nremote · full-time or part-time\nespecially: Saudi Arabia · Kuwait · Qatar · Oman"},
   arabic:function(){return "Arabic is my first language.\nRTL layouts, Arabic typography and bilingual\nstore listings are home ground. <span class='cy'>جرّب زر RTL في الهاتف بالأعلى</span>"},
-  contact:function(){return "head to <span class='cy'>05 — CONTACT</span> below —\nemail, Upwork and Freelancer are linked there.\n<span class='dim'>bring the idea; I will bring the pipeline.</span>"},
+  contact:function(){return "head to <span class='cy'>05 — CONTACT</span> below —\nthe email form, WhatsApp, Upwork and Freelancer are there.\n<span class='dim'>bring the idea; I will bring the pipeline.</span>"},
   whoami:function(){return "osama — flutter & ios developer, remote"},
   sudo:function(){return "<span class='dim'>nice try. no root here — just clean architecture.</span>"}
 };
@@ -977,7 +1145,7 @@ var ACTIONS=[
  ["01","Work — what I build","section",function(){go("#work")}],
  ["02","Process — the pipeline","section",function(){go("#process")}],
  ["03","Stack — the terminal","section",function(){go("#stack")}],
- ["04","Changelog — experience","section",function(){go("#changelog")}],
+ ["04","Experience — where I have worked","section",function(){go("#experience")}],
  ["05","Contact — start a project","section",function(){go("#contact")}],
  ["Fl","Flutter apps","service",function(){openService("flutter")}],
  ["iOS","iOS apps","service",function(){openService("ios")}],
@@ -1033,7 +1201,7 @@ if("IntersectionObserver" in window&&!reduced){
       }
     });
   },{rootMargin:"-35% 0px -55% 0px"});
-  ["work","process","stack","changelog","contact"].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
+  ["work","process","stack","experience","contact"].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
 }else{
   $$(".reveal").forEach(function(el){el.classList.add("in")});typeIntro();
 }
