@@ -440,6 +440,43 @@ body.inspect .debug-ribbon{display:block}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* language toggle + Arabic (RTL) */
+.lang-toggle{display:flex;flex:none;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;min-height:34px;font-size:12.5px;font-weight:700;line-height:1.2;transition:.2s}
+.lang-toggle button:hover{color:var(--text)}
+.lang-toggle button.on{background:var(--pill);color:var(--pill-text)}
+.lang-toggle .lang-ar{font-family:"Noto Kufi Arabic",var(--sans)}
+html[lang="ar"]{--sans:"Noto Kufi Arabic","Archivo",system-ui,sans-serif;--mono:"Noto Kufi Arabic","JetBrains Mono",ui-monospace,monospace}
+html[lang="ar"] *{letter-spacing:0!important}
+html[lang="ar"] h1{font-size:clamp(38px,4.8vw,66px);line-height:1.22}
+html[lang="ar"] h2{font-size:clamp(36px,4.8vw,64px);line-height:1.22}
+html[lang="ar"] .contact h2{font-size:clamp(44px,7vw,94px)}
+html[lang="ar"] h1 .accent,html[lang="ar"] h2 .accent{font-style:normal}
+html[lang="ar"] .lede,html[lang="ar"] .sec-lede{line-height:1.95}
+html[lang="ar"] .mini h3{font-size:24px;line-height:1.4}
+html[lang="ar"] .identity .ar,html[lang="ar"] .avail .ar,html[lang="ar"] .svc-meta .ar,html[lang="ar"] .modal .top .ar{display:none}
+html[lang="ar"] .marquee,html[lang="ar"] .terminal,html[lang="ar"] .mini .code{direction:ltr}
+html[lang="ar"] .term-body,html[lang="ar"] .term-input,html[lang="ar"] .term-input input,html[lang="ar"] .term-bar span,html[lang="ar"] .mini .code,html[lang="ar"] .cmd-chips button{font-family:"JetBrains Mono","Noto Kufi Arabic",ui-monospace,monospace}
+html[dir="rtl"] .pipe-fill{inset:0 0 0 auto}
+html[dir="rtl"] .pipe-fill::after{right:auto;left:-7px}
+html[dir="rtl"] .step::before{transform-origin:right}
+html[dir="rtl"] .timeline::before{left:auto;right:179px}
+html[dir="rtl"] .exp-row::before{left:auto;right:173px}
+html[dir="rtl"] .contact-method:hover{transform:translateX(-4px)}
+html[dir="rtl"] .hint{left:auto;right:4%;transform:rotate(3deg)}
+@media(max-width:1180px){.nav-clock{display:none}}
+@media(max-width:760px){
+  html[dir="rtl"] .timeline::before{left:auto;right:7px}
+  html[dir="rtl"] .exp-row{padding:32px 36px 32px 2px}
+  html[dir="rtl"] .exp-row::before{left:auto;right:1px}
+}
+@media(max-width:540px){
+  .nav{gap:6px;padding:7px 8px}
+  .menu-label{display:none}
+  #palBtn{padding:0 12px}
+  .lang-toggle button{padding:6px 9px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -459,7 +496,8 @@ body.inspect .debug-ribbon{display:block}
   </nav>
   <span class="spacer"></span>
   <span class="nav-clock"><span class="dot"></span><span id="navTime">--:--</span> remote · open to work</span>
-  <button class="icon-btn wide" id="palBtn" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg>Menu</button>
+  <div class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" data-lang="en" class="on" aria-pressed="true">EN</button><button type="button" data-lang="ar" class="lang-ar" aria-pressed="false">عربي</button></div>
+  <button class="icon-btn wide" id="palBtn" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg><span class="menu-label">Menu</span></button>
   <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">☀</button>
 </header>
 
@@ -512,17 +550,17 @@ body.inspect .debug-ribbon{display:block}
               <button class="notif" data-open="flutter">
                 <span class="nicon" style="background:linear-gradient(140deg,#2fd2ef,#0277bd)">Fl</span>
                 <span><b>Flutter</b><p data-en="One codebase, iOS and Android." data-ar="كود واحد لآيفون وأندرويد.">One codebase, iOS and Android.</p></span>
-                <time>now</time>
+                <time data-en="now" data-ar="الآن">now</time>
               </button>
               <button class="notif" data-open="automation">
                 <span class="nicon" style="background:linear-gradient(140deg,#ff6d8f,#c2185b)">AI</span>
                 <span><b data-en="AI automation &amp; n8n" data-ar="أتمتة بالذكاء الاصطناعي وn8n">AI automation &amp; n8n</b><p data-en="n8n workflows that connect your tools." data-ar="سير عمل n8n يربط أدواتك ويؤتمت المهام المتكررة.">n8n workflows that connect your tools.</p></span>
-                <time>9m</time>
+                <time data-en="9m" data-ar="قبل 9 د">9m</time>
               </button>
               <button class="notif" data-open="web">
                 <span class="nicon" style="background:linear-gradient(140deg,#35d07f,#0d7a4a)">&lt;/&gt;</span>
                 <span><b data-en="Web pages" data-ar="صفحات ويب">Web pages</b><p data-en="Fast, responsive pages in Arabic and English." data-ar="صفحات سريعة ومتجاوبة بالعربية والإنجليزية.">Fast, responsive pages in Arabic and English.</p></span>
-                <time>1h</time>
+                <time data-en="1h" data-ar="قبل ساعة">1h</time>
               </button>
             </div>
             <button class="unlock" id="unlockBtn" aria-label="Unlock the phone">
@@ -540,7 +578,6 @@ body.inspect .debug-ribbon{display:block}
             <div class="widget">
               <div class="w-row"><span data-en="AVAILABILITY" data-ar="التوفّر">AVAILABILITY</span><span style="color:#5eeaa0">● <span data-en="OPEN" data-ar="متاح">OPEN</span></span></div>
               <b data-en="Remote, full-time or part-time" data-ar="عن بُعد، دوام كامل أو جزئي">Remote, full-time or part-time</b>
-              <p data-en="Especially for teams in Saudi Arabia, Kuwait, Qatar and Oman." data-ar="خصوصاً لفرق في السعودية والكويت وقطر وعُمان.">Especially for teams in Saudi Arabia, Kuwait, Qatar and Oman.</p>
             </div>
             <div class="app-grid" id="appGrid"></div>
             <div class="dock" id="dock"></div>
@@ -576,31 +613,31 @@ body.inspect .debug-ribbon{display:block}
     <p class="sec-lede reveal">Two web platforms and three iOS apps from my work. Every card opens the real product in a new tab — no mockups here.</p>
     <div class="work-grid" data-component="Selected work / live links">
       <a class="work-card wide reveal" href="https://topproz.com/" target="_blank" rel="noopener noreferrer">
-        <span class="work-top"><span class="work-ic" style="background:linear-gradient(140deg,#2aa7b8,#0b5a68)">TP</span><span class="work-type">WEB<br>PLATFORM</span><span class="work-arrow" aria-hidden="true">↗</span></span>
+        <span class="work-top"><span class="work-ic" style="background:linear-gradient(140deg,#2aa7b8,#0b5a68)">TP</span><span class="work-type" data-ar-html="منصة<br>ويب">WEB<br>PLATFORM</span><span class="work-arrow" aria-hidden="true">↗</span></span>
         <h3>TopProz</h3>
         <p>VanLynk by TopProz — an AI field-service platform for plumbing, HVAC and electrical businesses, covering customer calls, scheduling, estimates and follow-ups.</p>
         <span class="work-link">TOPPROZ.COM ↗</span>
       </a>
       <a class="work-card wide reveal" href="https://suqiakum.com/" target="_blank" rel="noopener noreferrer">
-        <span class="work-top"><span class="work-ic ar" style="background:linear-gradient(140deg,#2fd2ef,#0277bd)">س</span><span class="work-type">WEB PLATFORM<br>SAUDI ARABIA</span><span class="work-arrow" aria-hidden="true">↗</span></span>
+        <span class="work-top"><span class="work-ic ar" style="background:linear-gradient(140deg,#2fd2ef,#0277bd)">س</span><span class="work-type" data-ar-html="منصة ويب<br>السعودية">WEB PLATFORM<br>SAUDI ARABIA</span><span class="work-arrow" aria-hidden="true">↗</span></span>
         <h3>Suqiakum <span class="ar" style="color:var(--muted)">سقياكم</span></h3>
         <p>Arabic water-delivery platform in Saudi Arabia, with live order tracking and a choice of drinking-water brands delivered to homes and offices.</p>
         <span class="work-link">SUQIAKUM.COM ↗</span>
       </a>
       <a class="work-card reveal" href="https://apps.apple.com/il/app/%D8%A8%D8%B3%D9%8A%D8%B7-basit/id1485217149" target="_blank" rel="noopener noreferrer">
-        <span class="work-top"><span class="work-ic ar" style="background:linear-gradient(140deg,#35d07f,#0d7a4a)">ب</span><span class="work-type">iOS APP<br>APP STORE</span><span class="work-arrow" aria-hidden="true">↗</span></span>
+        <span class="work-top"><span class="work-ic ar" style="background:linear-gradient(140deg,#35d07f,#0d7a4a)">ب</span><span class="work-type" data-ar-html="تطبيق iOS<br>App Store">iOS APP<br>APP STORE</span><span class="work-arrow" aria-hidden="true">↗</span></span>
         <h3><span class="ar">بسيط</span> Basit</h3>
         <p>iOS app on the App Store.</p>
         <span class="work-link">APPS.APPLE.COM ↗</span>
       </a>
       <a class="work-card reveal" href="https://apps.apple.com/us/app/elite/id1544656714" target="_blank" rel="noopener noreferrer">
-        <span class="work-top"><span class="work-ic" style="background:linear-gradient(140deg,#8b7cf0,#4a3aa8)">El</span><span class="work-type">iOS APP<br>EDUCATION</span><span class="work-arrow" aria-hidden="true">↗</span></span>
+        <span class="work-top"><span class="work-ic" style="background:linear-gradient(140deg,#8b7cf0,#4a3aa8)">El</span><span class="work-type" data-ar-html="تطبيق iOS<br>تعليم">iOS APP<br>EDUCATION</span><span class="work-arrow" aria-hidden="true">↗</span></span>
         <h3>Elite</h3>
         <p>Education platform connecting teachers, parents and students — assignments, posts, and a shared view of each student&rsquo;s progress, in Arabic and English.</p>
         <span class="work-link">APPS.APPLE.COM ↗</span>
       </a>
       <a class="work-card reveal" href="https://apps.apple.com/us/app/%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D9%83/id6448915183" target="_blank" rel="noopener noreferrer">
-        <span class="work-top"><span class="work-ic ar" style="background:linear-gradient(140deg,#f06a8a,#a81f42)">ت</span><span class="work-type">iOS APP<br>APP STORE</span><span class="work-arrow" aria-hidden="true">↗</span></span>
+        <span class="work-top"><span class="work-ic ar" style="background:linear-gradient(140deg,#f06a8a,#a81f42)">ت</span><span class="work-type" data-ar-html="تطبيق iOS<br>App Store">iOS APP<br>APP STORE</span><span class="work-arrow" aria-hidden="true">↗</span></span>
         <h3><span class="ar">تصميمك</span> Tasmemak</h3>
         <p>Design ideas for occasions and celebrations, organised by event type so they are easy to find and share with friends, family and colleagues.</p>
         <span class="work-link">APPS.APPLE.COM ↗</span>
@@ -771,6 +808,7 @@ body.inspect .debug-ribbon{display:block}
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var LANG="en";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 /* ---------- data (Osama's real capabilities, no invented projects) ---------- */
@@ -1008,9 +1046,10 @@ $("#emailForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("#mailName").value.trim(),email=$("#mailEmail").value.trim(),message=$("#mailMessage").value.trim();
   if(!name||!email||!message)return;
-  var subject="Project inquiry from "+name;
-  var body="Hi Osama,\n\n"+message+"\n\n— "+name+"\n"+email;
-  $("#formStatus").textContent="Opening your email app…";
+  var ar=LANG==="ar";
+  var subject=(ar?"استفسار عن مشروع من ":"Project inquiry from ")+name;
+  var body=(ar?"مرحباً أسامة،":"Hi Osama,")+"\n\n"+message+"\n\n— "+name+"\n"+email;
+  $("#formStatus").textContent=ar?"جارٍ فتح تطبيق البريد…":"Opening your email app…";
   window.location.href="mailto:osamaabudahi99@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 });
 
@@ -1090,15 +1129,29 @@ $("#themeBtn").addEventListener("click",toggleTheme);
 
 /* ---------- terminal ---------- */
 var COMMANDS={
-  help:function(){return "available commands:\n  <span class='cy'>stack</span>         tools I work in daily\n  <span class='cy'>services</span>      what I can build for you\n  <span class='cy'>experience</span>    where I have worked\n  <span class='cy'>availability</span>  when and how I can start\n  <span class='cy'>arabic</span>        RTL, properly\n  <span class='cy'>contact</span>       how to reach the brief\n  <span class='cy'>clear</span>         clean slate"},
-  stack:function(){return "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   AI workflows · n8n · integrations\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ most of the mobile toolbox, 5+ years in</span>"},
-  services:function(){return SERVICES.map(function(s,i){return "  <span class='yl'>0"+(i+1)+"</span>  "+s.name+" <span class='dim'>— "+s.tag+"</span>"}).join("\n")+"\n<span class='dim'>scroll up to 01 — WORK and tap a phone for detail</span>"},
-  experience:function(){return "<span class='cy'>2019 — present</span>  Freelancer <span class='dim'>· iOS · Flutter · automation</span>\n<span class='cy'>2020 — 2023</span>     HexaCIT <span class='dim'>· iOS · Flutter</span>\n<span class='cy'>2022 — 2023</span>     TopProz <span class='dim'>· Flutter · iOS · team lead</span>"},
-  availability:function(){return "<span class='p'>● open to work</span>\nremote · full-time or part-time\nespecially: Saudi Arabia · Kuwait · Qatar · Oman"},
-  arabic:function(){return "Arabic is my first language.\nRTL layouts, Arabic typography and bilingual\nstore listings are home ground. <span class='cy'>جرّب زر RTL في الهاتف بالأعلى</span>"},
-  contact:function(){return "head to <span class='cy'>05 — CONTACT</span> below —\nthe email form, WhatsApp, Upwork and Freelancer are there.\n<span class='dim'>bring the idea; I will bring the pipeline.</span>"},
-  whoami:function(){return "osama — flutter & ios developer, remote"},
-  sudo:function(){return "<span class='dim'>nice try. no root here — just clean architecture.</span>"}
+  help:function(){return LANG==="ar"
+    ? "الأوامر المتاحة:\n  <span class='cy'>stack</span>         الأدوات التي أعمل بها يومياً\n  <span class='cy'>services</span>      ما أستطيع بناءه لك\n  <span class='cy'>experience</span>    أين عملت\n  <span class='cy'>availability</span>  متى وكيف أستطيع البدء\n  <span class='cy'>arabic</span>        RTL بشكل صحيح\n  <span class='cy'>contact</span>       كيف تصل إليّ\n  <span class='cy'>clear</span>         مسح الشاشة"
+    : "available commands:\n  <span class='cy'>stack</span>         tools I work in daily\n  <span class='cy'>services</span>      what I can build for you\n  <span class='cy'>experience</span>    where I have worked\n  <span class='cy'>availability</span>  when and how I can start\n  <span class='cy'>arabic</span>        RTL, properly\n  <span class='cy'>contact</span>       how to reach the brief\n  <span class='cy'>clear</span>         clean slate"},
+  stack:function(){return LANG==="ar"
+    ? "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   سير عمل ذكاء اصطناعي · n8n · تكاملات\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ معظم أدوات الجوال، بخبرة أكثر من 5 سنوات</span>"
+    : "<span class='cy'>mobile</span>       Flutter · Dart · iOS · BLoC\n<span class='cy'>web</span>          HTML · CSS · JavaScript\n<span class='cy'>automation</span>   AI workflows · n8n · integrations\n<span class='cy'>data</span>         Firebase · Firestore\n<span class='dim'>+ most of the mobile toolbox, 5+ years in</span>"},
+  services:function(){
+    if(LANG==="ar")return "  <span class='yl'>01</span>  تطبيقات Flutter <span class='dim'>— iOS · أندرويد · كود واحد</span>\n  <span class='yl'>02</span>  تطبيقات iOS <span class='dim'>— iPhone · iPad · App Store</span>\n  <span class='yl'>03</span>  صفحات ويب <span class='dim'>— صفحات هبوط · معارض أعمال</span>\n  <span class='yl'>04</span>  أتمتة الذكاء الاصطناعي وn8n <span class='dim'>— n8n · سير عمل · تكاملات</span>\n<span class='dim'>ارجع إلى 01 — الأعمال واضغط هاتفاً لعرض التفاصيل</span>";
+    return SERVICES.map(function(s,i){return "  <span class='yl'>0"+(i+1)+"</span>  "+s.name+" <span class='dim'>— "+s.tag+"</span>"}).join("\n")+"\n<span class='dim'>scroll up to 01 — WORK and tap a phone for detail</span>"},
+  experience:function(){return LANG==="ar"
+    ? "<span class='cy'>2019 — حتى الآن</span>  مستقل <span class='dim'>· iOS · Flutter · أتمتة</span>\n<span class='cy'>2020 — 2023</span>     HexaCIT <span class='dim'>· iOS · Flutter</span>\n<span class='cy'>2022 — 2023</span>     TopProz <span class='dim'>· Flutter · iOS · قائد فريق</span>"
+    : "<span class='cy'>2019 — present</span>  Freelancer <span class='dim'>· iOS · Flutter · automation</span>\n<span class='cy'>2020 — 2023</span>     HexaCIT <span class='dim'>· iOS · Flutter</span>\n<span class='cy'>2022 — 2023</span>     TopProz <span class='dim'>· Flutter · iOS · team lead</span>"},
+  availability:function(){return LANG==="ar"
+    ? "<span class='p'>● متاح للعمل</span>\nعن بُعد · دوام كامل أو جزئي"
+    : "<span class='p'>● open to work</span>\nremote · full-time or part-time"},
+  arabic:function(){return LANG==="ar"
+    ? "العربية لغتي الأولى.\nتخطيطات RTL والخطوط العربية وقوائم المتاجر\nباللغتين أرضي الطبيعية. <span class='cy'>جرّب زر RTL في الهاتف بالأعلى</span>"
+    : "Arabic is my first language.\nRTL layouts, Arabic typography and bilingual\nstore listings are home ground. <span class='cy'>جرّب زر RTL في الهاتف بالأعلى</span>"},
+  contact:function(){return LANG==="ar"
+    ? "انتقل إلى <span class='cy'>05 — تواصل</span> في الأسفل —\nنموذج البريد وواتساب وUpwork وFreelancer هناك.\n<span class='dim'>أحضر الفكرة، وأنا أحضر خط العمل.</span>"
+    : "head to <span class='cy'>05 — CONTACT</span> below —\nthe email form, WhatsApp, Upwork and Freelancer are there.\n<span class='dim'>bring the idea; I will bring the pipeline.</span>"},
+  whoami:function(){return LANG==="ar"?"أسامة — مطوّر Flutter وiOS، عن بُعد":"osama — flutter & ios developer, remote"},
+  sudo:function(){return LANG==="ar"?"<span class='dim'>محاولة لطيفة. لا صلاحيات جذر هنا — فقط معمارية نظيفة.</span>":"<span class='dim'>nice try. no root here — just clean architecture.</span>"}
 };
 var termBody=$("#termBody"),termStarted=false;
 function termPrint(html){termBody.innerHTML+=html+"\n";termBody.scrollTop=termBody.scrollHeight}
@@ -1107,15 +1160,15 @@ function runCommand(raw,typed){
   termPrint("<span class='p'>osama@remote ~ %</span> "+esc(cmd));
   if(cmd==="clear"){termBody.innerHTML="";return}
   var fn=COMMANDS[cmd.split(" ")[0]];
-  termPrint(fn?fn():"<span class='dim'>command not found: "+esc(cmd)+" — try</span> <span class='cy'>help</span>");
+  termPrint(fn?fn():"<span class='dim'>"+(LANG==="ar"?"أمر غير موجود: ":"command not found: ")+esc(cmd)+(LANG==="ar"?" — جرّب":" — try")+"</span> <span class='cy'>help</span>");
   if(cmd==="contact"&&typed){/* stay put; the text points the way */}
 }
 function typeIntro(){
   if(termStarted)return;termStarted=true;
-  var lines=["<span class='dim'>last login: today · remote session</span>"];
+  var lines=["<span class='dim'>"+(LANG==="ar"?"آخر تسجيل دخول: اليوم · جلسة عن بُعد":"last login: today · remote session")+"</span>"];
   termPrint(lines[0]);
   var cmd="stack",i=0;
-  if(reduced){runCommand(cmd);termPrint("<span class='dim'>type</span> <span class='cy'>help</span> <span class='dim'>to explore</span>");return}
+  if(reduced){runCommand(cmd);termPrint(LANG==="ar"?"<span class='dim'>اكتب</span> <span class='cy'>help</span> <span class='dim'>للاستكشاف</span>":"<span class='dim'>type</span> <span class='cy'>help</span> <span class='dim'>to explore</span>");return}
   var prompt=document.createElement("span");
   prompt.innerHTML="<span class='p'>osama@remote ~ %</span> <span data-typed></span><span class='cursor'></span>";
   termBody.appendChild(prompt);
@@ -1126,7 +1179,7 @@ function typeIntro(){
       clearInterval(iv);
       setTimeout(function(){
         prompt.remove();runCommand(cmd);
-        termPrint("<span class='dim'>type</span> <span class='cy'>help</span> <span class='dim'>to explore</span>");
+        termPrint(LANG==="ar"?"<span class='dim'>اكتب</span> <span class='cy'>help</span> <span class='dim'>للاستكشاف</span>":"<span class='dim'>type</span> <span class='cy'>help</span> <span class='dim'>to explore</span>");
       },320);
     }
   },95);
@@ -1160,7 +1213,7 @@ function go(sel){var t=$(sel);if(t)t.scrollIntoView({behavior:reduced?"auto":"sm
 var palSel=0,palItems=ACTIONS.slice();
 function renderPal(q){
   q=(q||"").toLowerCase();
-  palItems=ACTIONS.filter(function(a){return !q||(a[1]+" "+a[2]).toLowerCase().indexOf(q)>-1});
+  palItems=ACTIONS.filter(function(a){return !q||(a[1]+" "+a[2]+" "+(AR_TEXT[a[1]]||"")+" "+(AR_TEXT[a[2]]||"")).toLowerCase().indexOf(q)>-1});
   palSel=0;
   $("#palList").innerHTML=palItems.length?palItems.map(function(a,i){
     return '<button data-pal="'+i+'" class="'+(i===0?"sel":"")+'"><span class="pi">'+esc(a[0])+"</span>"+esc(a[1])+"<small>"+esc(a[2])+"</small></button>";
@@ -1186,6 +1239,280 @@ document.addEventListener("keydown",function(e){
 });
 
 $("#topBtn").addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
+
+
+/* ---------- language: English (LTR) / Arabic (RTL) ----------
+   One dictionary keyed by the exact English text node / attribute.
+   The phone manages its own data-en/data-ar strings (so its RTL demo
+   toggle still works), code snippets stay code, and the terminal
+   answers in the current language itself. A MutationObserver
+   translates anything rendered later (modal, menu, step status). */
+var AR_TEXT={
+"DEBUG":"تصحيح",
+"Osama":"أسامة",
+"Osama, back to top":"أسامة، العودة للأعلى",
+"Osama, Flutter and iOS developer":"أسامة، مطوّر Flutter وiOS",
+"flutter · ios · web · ai":"flutter · ios · ويب · ai",
+"Sections":"الأقسام",
+"Work":"الأعمال","Process":"العملية","Stack":"الأدوات","Experience":"الخبرة","Contact":"تواصل",
+"remote · open to work":"عن بُعد · متاح للعمل",
+"Open menu":"فتح القائمة","Menu":"القائمة",
+"Toggle light and dark theme":"تبديل المظهر الفاتح والداكن",
+"Mobile Developer · working remotely":"مطوّر تطبيقات جوال · أعمل عن بُعد",
+"Clean code.":"كود نظيف.","Real apps.":"تطبيقات حقيقية.","Shipped":"منشورة",
+"I build":"أبني","Flutter and iOS apps":"تطبيقات Flutter وiOS",
+"and web pages, and":"وصفحات ويب،",
+"AI automations with n8n":"وأتمتة بالذكاء الاصطناعي باستخدام n8n",
+"that connect tools and cut repetitive work. More than five years of mobile work, published apps, and Arabic-first interfaces that handle RTL properly.":"تربط الأدوات وتقلّل العمل المتكرر. أكثر من خمس سنوات من العمل في تطبيقات الجوال، وتطبيقات منشورة، وواجهات عربية أولاً تتعامل مع RTL بشكل صحيح.",
+"See what I build":"شاهد ما أبنيه","Start a project":"ابدأ مشروعاً","Start a project ↗":"ابدأ مشروعاً ↗",
+"AVAILABLE — FULL-TIME OR PART-TIME":"متاح — دوام كامل أو جزئي",
+"this phone works.":"هذا الهاتف يعمل فعلاً.",
+"swipe up, tap the apps,":"اسحب للأعلى، واضغط التطبيقات،",
+"flip it to Arabic →":"واقلبه بين العربية والإنجليزية ←",
+"Phone controls":"عناصر التحكم بالهاتف",
+"Unlock the phone":"فتح قفل الهاتف",
+"🔒 locked":"🔒 مقفل","🔓 open":"🔓 مفتوح","◎ inspect":"◎ فحص",
+"YEARS BUILDING":"سنوات في بناء","MOBILE APPS":"تطبيقات الجوال",
+"PLATFORMS — IOS,":"منصات — iOS،","ANDROID & WEB":"أندرويد وويب",
+"ARABIC-FIRST, RTL DONE":"العربية أولاً، وRTL","PROPERLY · ENGLISH TOO":"بشكل صحيح · والإنجليزية أيضاً",
+"REMOTE — FULL-TIME":"عن بُعد — دوام كامل","OR PART-TIME":"أو جزئي",
+"AI AUTOMATION":"أتمتة ذكاء اصطناعي","WEB":"ويب","REMOTE":"عن بُعد",
+"01 — SELECTED WORK":"01 — أعمال مختارة","live products":"منتجات منشورة",
+"Real work,":"أعمال حقيقية،","live":"متاحة","now.":"الآن.",
+"Two web platforms and three iOS apps from my work. Every card opens the real product in a new tab — no mockups here.":"منصّتا ويب وثلاثة تطبيقات iOS من أعمالي. كل بطاقة تفتح المنتج الحقيقي في تبويب جديد — لا نماذج وهمية هنا.",
+"VanLynk by TopProz — an AI field-service platform for plumbing, HVAC and electrical businesses, covering customer calls, scheduling, estimates and follow-ups.":"VanLynk من TopProz — منصة خدمات ميدانية بالذكاء الاصطناعي لشركات السباكة والتكييف والكهرباء، تشمل مكالمات العملاء والجدولة وعروض الأسعار والمتابعات.",
+"Arabic water-delivery platform in Saudi Arabia, with live order tracking and a choice of drinking-water brands delivered to homes and offices.":"منصة عربية لتوصيل المياه في السعودية، مع تتبّع مباشر للطلبات وخيارات من علامات مياه الشرب تصل إلى المنازل والمكاتب.",
+"iOS app on the App Store.":"تطبيق iOS على App Store.",
+"Education platform connecting teachers, parents and students — assignments, posts, and a shared view of each student’s progress, in Arabic and English.":"منصة تعليمية تربط المعلّمين وأولياء الأمور والطلاب — واجبات ومنشورات وعرض مشترك لتقدّم كل طالب، بالعربية والإنجليزية.",
+"Design ideas for occasions and celebrations, organised by event type so they are easy to find and share with friends, family and colleagues.":"أفكار تصاميم للمناسبات والاحتفالات، منظّمة حسب نوع المناسبة لتسهيل العثور عليها ومشاركتها مع الأصدقاء والعائلة والزملاء.",
+"And what I can":"وما أستطيع","build for you.":"بناءه لك.",
+"Four capability areas, shown as working phone screens. Tap any phone for the detail — what is included, and the stack behind it.":"أربعة مجالات قدرات، معروضة كشاشات هواتف تعمل فعلاً. اضغط أي هاتف لعرض التفاصيل — ما يشمله، والأدوات خلفه.",
+"Filter services":"تصفية الخدمات",
+"All":"الكل","Mobile":"الجوال","Web":"الويب",
+"1 capability area":"مجال قدرات واحد","2 capability areas":"مجالا قدرات","4 capability areas":"أربعة مجالات قدرات",
+"VIEW":"عرض","WHAT IS INCLUDED":"ما يشمله","STACK":"الأدوات","Close":"إغلاق",
+"Flutter apps":"تطبيقات Flutter","iOS apps":"تطبيقات iOS","Web pages":"صفحات ويب",
+"AI automation & n8n":"أتمتة الذكاء الاصطناعي وn8n",
+"IOS · ANDROID · ONE CODEBASE":"iOS · أندرويد · كود واحد",
+"IPHONE · IPAD · APP STORE":"iPhone · iPad · App Store",
+"LANDING PAGES · PORTFOLIOS":"صفحات هبوط · معارض أعمال",
+"N8N · WORKFLOWS · INTEGRATIONS":"n8n · سير عمل · تكاملات",
+"One Dart codebase that ships to both stores, with native feel on each platform.":"كود Dart واحد يُنشر في المتجرين، مع إحساس أصلي على كل منصة.",
+"Cross-platform apps built with Flutter and Dart: shared business logic, platform-aware design, and state managed with BLoC so the app stays predictable as it grows. Arabic and English in the same build, with real RTL layout — not mirrored text.":"تطبيقات متعددة المنصات مبنية بـFlutter وDart: منطق عمل مشترك، وتصميم يراعي كل منصة، وحالة تُدار بـBLoC حتى يبقى التطبيق متوقعاً كلما كبر. العربية والإنجليزية في البناء نفسه، مع تخطيط RTL حقيقي — لا نص معكوس.",
+"iOS and Android from a single codebase":"iOS وأندرويد من كود واحد",
+"BLoC state management and clean architecture":"إدارة حالة بـBLoC ومعمارية نظيفة",
+"Arabic / English with full RTL support":"العربية / الإنجليزية مع دعم RTL كامل",
+"Responsive layouts for phones and tablets":"تخطيطات متجاوبة للهواتف والأجهزة اللوحية",
+"One codebase,":"كود واحد،","two stores.":"ومتجران.",
+"BUILD TARGETS":"أهداف البناء","Ready to compile":"جاهز للتجميع",
+"iPhone & iPad":"iPhone وiPad","RTL layout":"تخطيط RTL",
+"STATE · BLOC":"الحالة · BLoC","Predictable":"حالة متوقعة،","state, always.":"دائماً.",
+"Clean architecture":"معمارية نظيفة","ARABIC-FIRST":"العربية أولاً",
+"LOCALIZATION":"اللغات","RTL, done properly":"RTL بشكل صحيح",
+"Arabic · RTL":"العربية · RTL","English · LTR":"الإنجليزية · LTR","Switches live":"تبديل فوري",
+"iPhone and iPad apps that follow Apple's design language and pass review.":"تطبيقات iPhone وiPad تتبع لغة تصميم Apple وتجتاز المراجعة.",
+"iOS development with attention to the details Apple reviewers and users both notice: navigation patterns, gestures, safe areas, dark mode, and the small animations that make an app feel native rather than ported.":"تطوير iOS مع اهتمام بالتفاصيل التي يلاحظها مراجعو Apple والمستخدمون معاً: أنماط التنقّل، والإيماءات، والمناطق الآمنة، والوضع الداكن، والحركات الصغيرة التي تجعل التطبيق يبدو أصلياً لا منقولاً.",
+"iPhone and iPad layouts":"تخطيطات iPhone وiPad",
+"Apple design patterns and gestures":"أنماط تصميم Apple وإيماءاتها",
+"Dark mode and accessibility basics":"الوضع الداكن وأساسيات إمكانية الوصول",
+"TestFlight builds for your team":"بناءات TestFlight لفريقك",
+"IOS · NATIVE FEEL":"iOS · إحساس أصلي","Feels like":"يبدو وكأنه","it belongs.":"في مكانه الطبيعي.",
+"Open in TestFlight":"افتح في TestFlight","DESIGN CHECKS":"فحوصات التصميم",
+"Apple patterns":"أنماط Apple","Dark mode":"الوضع الداكن","Gestures":"الإيماءات","Safe areas":"المناطق الآمنة",
+"REVIEW-READY":"جاهز للمراجعة","Built to":"مبني لاجتياز","pass review.":"المراجعة.",
+"Submit for review":"إرسال للمراجعة","BEFORE SUBMIT":"قبل الإرسال","Checklist clear":"القائمة مكتملة",
+"Privacy labels":"ملصقات الخصوصية","done":"تم","Screenshots":"لقطات الشاشة","Crash-free build":"بناء بلا أعطال",
+"PERFORMANCE":"الأداء","Smooth at":"سلاسة عند","60 frames.":"60 إطاراً.","Profile build":"بناء لقياس الأداء",
+"Fast, responsive web pages — landing pages, portfolios and product sites.":"صفحات ويب سريعة ومتجاوبة — صفحات هبوط ومعارض أعمال ومواقع منتجات.",
+"Web pages that load fast and look right on every screen: landing pages for your app, portfolios, and simple product sites. The same care with Arabic typography and RTL as in the apps.":"صفحات ويب تُحمّل بسرعة وتبدو صحيحة على كل شاشة: صفحات هبوط لتطبيقك، ومعارض أعمال، ومواقع منتجات بسيطة. والاهتمام نفسه بالخطوط العربية وRTL كما في التطبيقات.",
+"Landing pages and product sites":"صفحات هبوط ومواقع منتجات",
+"Responsive from phone to desktop":"متجاوبة من الهاتف إلى سطح المكتب",
+"Arabic / English, RTL included":"العربية / الإنجليزية، مع RTL",
+"Clean, maintainable code":"كود نظيف وقابل للصيانة","Responsive design":"تصميم متجاوب",
+"WEB · RESPONSIVE":"ويب · متجاوب","Right on":"مناسبة على","every screen.":"كل شاشة.",
+"View page":"عرض الصفحة","BREAKPOINTS":"نقاط التحوّل","Phone → desktop":"الهاتف ← سطح المكتب",
+"Tablet":"الجهاز اللوحي","Desktop":"سطح المكتب",
+"SPEED":"السرعة","Light pages,":"صفحات خفيفة،","fast loads.":"وتحميل سريع.","Ship it":"انشرها",
+"APP + WEB":"تطبيق + ويب","Your app,":"تطبيقك،","its home page.":"وصفحته الرئيسية.",
+"Start together":"نبدأ معاً","ONE PACKAGE":"حزمة واحدة","App and site together":"التطبيق والموقع معاً",
+"The app":"التطبيق","The landing page":"صفحة الهبوط","Both in Arabic":"كلاهما بالعربية",
+"AI workflows in n8n that connect your tools and handle repetitive work automatically.":"سير عمل ذكاء اصطناعي في n8n يربط أدواتك ويتولّى العمل المتكرر تلقائياً.",
+"Automation workflows built with n8n and AI: connecting the tools you already use, moving data between them, and letting AI handle steps like drafting, classifying and summarizing — with a human check wherever it matters.":"سير عمل أتمتة مبني بـn8n والذكاء الاصطناعي: يربط الأدوات التي تستخدمها أصلاً، وينقل البيانات بينها، ويدع الذكاء الاصطناعي يتولّى خطوات كالصياغة والتصنيف والتلخيص — مع فحص بشري حيث يهم الأمر.",
+"n8n workflows connecting your existing tools":"سير عمل n8n يربط أدواتك الحالية",
+"AI steps for drafting, classifying and summarizing":"خطوات ذكاء اصطناعي للصياغة والتصنيف والتلخيص",
+"Triggers from forms, messages, schedules and webhooks":"مُشغّلات من النماذج والرسائل والجداول وWebhooks",
+"Error handling and notifications when something needs attention":"معالجة الأخطاء وإشعارات عندما يحتاج شيء إلى انتباه",
+"AI models":"نماذج ذكاء اصطناعي","Integrations":"تكاملات",
+"AI AUTOMATION · N8N":"أتمتة ذكاء اصطناعي · n8n",
+"Repetitive work,":"العمل المتكرر،","on autopilot.":"بشكل تلقائي.",
+"Build a workflow":"ابْنِ سير عمل","WORKFLOW":"سير العمل",
+"Connected end to end":"متصل من البداية للنهاية","Trigger":"المُشغّل",
+"AI step":"خطوة الذكاء الاصطناعي","Result delivered":"النتيجة جاهزة",
+"N8N WORKFLOWS":"سير عمل n8n","Your tools,":"أدواتك،","talking.":"تتواصل معاً.",
+"Connect the tools":"اربط الأدوات","HUMAN IN THE LOOP":"إشراف بشري",
+"Automatic,":"تلقائي،","not unsupervised.":"لكن تحت الإشراف.",
+"Stay in control":"ابقَ متحكّماً","SAFEGUARDS":"ضمانات",
+"Checks where it matters":"فحوصات حيث يهم الأمر","Approvals":"الموافقات",
+"Error alerts":"تنبيهات الأخطاء","Retries":"إعادة المحاولة",
+"02 — PROCESS":"02 — العملية","idea → store":"الفكرة ← المتجر",
+"A release":"عملية إصدار","pipeline,":"منظّمة،","not chaos.":"لا فوضى.",
+"Every project runs through the same five stages, so you always know what is done, what is next, and what is blocking.":"كل مشروع يمر بالمراحل الخمس نفسها، حتى تعرف دائماً ما اكتمل، وما التالي، وما الذي يعيق العمل.",
+"Pause":"إيقاف مؤقت","Play":"تشغيل","← Previous":"→ السابق",
+"Next step →":"الخطوة التالية ←","Restart ↺":"إعادة البدء ↺",
+"Scope":"تحديد النطاق","Build":"البناء","Connect":"الربط","Test":"الاختبار","Publish":"النشر",
+"We agree what the app does, screen by screen, before any code. No surprises later.":"نتفق على ما يفعله التطبيق، شاشة بشاشة، قبل أي كود. بلا مفاجآت لاحقاً.",
+"Flutter or iOS, in small visible pieces. You see progress, not promises.":"Flutter أو iOS، في أجزاء صغيرة وواضحة. ترى التقدّم، لا الوعود.",
+"Firebase data and n8n automations wired in, with loading, empty and error states handled.":"بيانات Firebase وأتمتة n8n موصولة، مع معالجة حالات التحميل والفراغ والخطأ.",
+"Real devices, both languages, RTL checked properly. Bugs fixed before users find them.":"أجهزة حقيقية، وباللغتين، مع فحص RTL بشكل صحيح. تُصلح الأخطاء قبل أن يجدها المستخدمون.",
+"Signed builds, store listings, review handled — then updates after launch.":"بناءات موقّعة، وقوائم المتاجر، ومعالجة المراجعة — ثم التحديثات بعد الإطلاق.",
+"BRIEF → SCREENS":"الملخص ← الشاشات","DATA · AI · N8N":"بيانات · ذكاء اصطناعي · n8n",
+"AR / EN · DEVICES":"عربي / EN · أجهزة",
+"STEP 01 / 05":"الخطوة 01 / 05","STEP 02 / 05":"الخطوة 02 / 05","STEP 03 / 05":"الخطوة 03 / 05",
+"STEP 04 / 05":"الخطوة 04 / 05","STEP 05 / 05":"الخطوة 05 / 05",
+"— SCOPE":"— تحديد النطاق","— BUILD":"— البناء","— CONNECT":"— الربط",
+"— TEST":"— الاختبار","— PUBLISH":"— النشر",
+"03 — STACK":"03 — الأدوات","try a command":"جرّب أمراً",
+"Ask the":"اسأل","terminal.":"الترمينال.",
+"The tools I work in every day. Tap a command below, or type your own —":"الأدوات التي أعمل بها كل يوم. اضغط أمراً أدناه، أو اكتب أمرك الخاص —",
+"lists everything it knows.":"يعرض كل ما يعرفه.",
+"type a command… (help)":"اكتب أمراً… (help)","Terminal command":"أمر الترمينال",
+"04 — EXPERIENCE":"04 — الخبرة","work history":"سجل العمل",
+"Where I’ve":"أين","worked.":"عملت.",
+"Freelance work alongside product teams — iOS, Flutter, automation, and team leadership.":"عمل حر إلى جانب فرق المنتجات — iOS وFlutter والأتمتة وقيادة الفريق.",
+"2019 — Present":"2019 — حتى الآن","CURRENT":"الحالي","Freelancer":"مستقل",
+"iOS · Flutter · Automation":"iOS · Flutter · أتمتة",
+"Still working as a freelancer, building iOS and Flutter apps and automation workflows for clients.":"ما زلت أعمل بشكل مستقل، أبني تطبيقات iOS وFlutter وسير عمل أتمتة للعملاء.",
+"Worked on iOS and Flutter development.":"عملت على تطوير تطبيقات iOS وFlutter.",
+"Flutter · iOS · Team Lead":"Flutter · iOS · قائد فريق",
+"Flutter and iOS development, while leading the team.":"تطوير Flutter وiOS، إلى جانب قيادة الفريق.",
+"05 — CONTACT":"05 — تواصل","remote · Gulf hours":"عن بُعد · بتوقيت الخليج",
+"Have an app":"هل لديك تطبيق","in":"في","mind?":"ذهنك؟",
+"CONTACT METHODS":"طرق التواصل","Reach me directly.":"تواصل معي مباشرة.",
+"EMAIL":"البريد الإلكتروني","WHATSAPP":"واتساب","Hire me on Upwork":"وظّفني على Upwork",
+"SEND AN EMAIL":"إرسال بريد إلكتروني","Write your message.":"اكتب رسالتك.",
+"YOUR NAME":"اسمك","Your name":"اسمك","YOUR EMAIL":"بريدك الإلكتروني","MESSAGE":"الرسالة",
+"Tell me about your app or project…":"حدّثني عن تطبيقك أو مشروعك…",
+"This opens your own email app with the message addressed to osamaabudahi99@gmail.com and filled in — just press send there.":"سيفتح هذا تطبيق البريد لديك مع رسالة موجّهة إلى ⁦osamaabudahi99@gmail.com⁩ ومُعبّأة مسبقاً — فقط اضغط إرسال هناك.",
+"Open email app to send":"افتح تطبيق البريد للإرسال",
+"Opening your email app…":"جارٍ فتح تطبيق البريد…",
+"OSAMA — FLUTTER · IOS · WEB · AI AUTOMATION":"أسامة — Flutter · iOS · ويب · أتمتة بالذكاء الاصطناعي",
+"WhatsApp +972 56 780 3160 ↗":"واتساب ⁦+972 56 780 3160⁩ ↗",
+"BACK TO TOP ↑":"العودة للأعلى ↑",
+"Chat with Osama on WhatsApp":"تحدّث مع أسامة على واتساب","Chat on WhatsApp":"محادثة على واتساب",
+"Menu and command palette":"القائمة ولوحة الأوامر",
+"Jump to a section, or run a command…":"انتقل إلى قسم، أو شغّل أمراً…",
+"Search commands":"البحث في الأوامر",
+"Work — what I build":"الأعمال — ما أبنيه",
+"Process — the pipeline":"العملية — خط العمل",
+"Stack — the terminal":"الأدوات — الترمينال",
+"Experience — where I have worked":"الخبرة — أين عملت",
+"Contact — start a project":"تواصل — ابدأ مشروعاً",
+"Toggle light / dark":"تبديل الفاتح / الداكن",
+"Toggle inspect mode":"تبديل وضع الفحص",
+"Flip phone to Arabic RTL":"اقلب لغة الهاتف (RTL)",
+"section":"قسم","service":"خدمة","action":"إجراء",
+"Nothing matches. Try “flutter” or “contact”.":"لا توجد نتائج مطابقة. جرّب «flutter» أو «تواصل»."
+};
+SERVICES.forEach(function(s){
+  AR_TEXT["Open details: "+s.name]="افتح التفاصيل: "+AR_TEXT[s.name];
+  s.screens.forEach(function(_,i){AR_TEXT[s.name+" screen "+(i+1)]=AR_TEXT[s.name]+" — شاشة "+(i+1)});
+});
+STEPS.forEach(function(s,i){AR_TEXT["Step "+(i+1)+": "+s[1]]="الخطوة "+(i+1)+": "+AR_TEXT[s[1]]});
+
+var textRecs=new WeakMap(),attrRecs=new WeakMap(),translatedNodes=new Set(),translatedEls=new Set(),arHtmlRecs=new WeakMap();
+function normText(s){return String(s).replace(/\s+/g," ").trim()}
+function textExcluded(node){
+  var p=node.parentElement;
+  return !p||!!p.closest("#phoneScreen,.terminal,.mini .code,script,style,.lang-toggle,[data-ar-html]");
+}
+function translateTextNode(node){
+  if(textExcluded(node))return;
+  var rec=textRecs.get(node);
+  if(rec&&node.nodeValue===rec.ar)return;
+  var ar=AR_TEXT[normText(node.nodeValue)];if(!ar)return;
+  var orig=node.nodeValue;
+  var value=(/^\s/.test(orig)?" ":"")+ar+(/\s$/.test(orig)?" ":"");
+  textRecs.set(node,{orig:orig,ar:value});translatedNodes.add(node);node.nodeValue=value;
+}
+var I18N_ATTRS=["placeholder","aria-label","title","alt"];
+function translateAttrs(el){
+  if(!el||el.nodeType!==1||el.closest(".lang-toggle"))return;
+  I18N_ATTRS.forEach(function(attr){
+    if(!el.hasAttribute(attr))return;
+    var recs=attrRecs.get(el)||{},cur=el.getAttribute(attr);
+    if(recs[attr]&&cur===recs[attr].ar)return;
+    var ar=AR_TEXT[normText(cur)];if(!ar)return;
+    recs[attr]={orig:cur,ar:ar};attrRecs.set(el,recs);translatedEls.add(el);el.setAttribute(attr,ar);
+  });
+}
+function translateSubtree(root){
+  if(!root)return;
+  if(root.nodeType===3){translateTextNode(root);return}
+  if(root.nodeType!==1)return;
+  translateAttrs(root);
+  $$("*",root).forEach(translateAttrs);
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(translateTextNode);
+}
+function restoreEnglish(){
+  translatedNodes.forEach(function(node){
+    var rec=textRecs.get(node);
+    if(rec&&node.nodeValue===rec.ar)node.nodeValue=rec.orig;
+  });
+  translatedNodes.clear();
+  translatedEls.forEach(function(el){
+    var recs=attrRecs.get(el)||{};
+    Object.keys(recs).forEach(function(attr){
+      if(el.getAttribute(attr)===recs[attr].ar)el.setAttribute(attr,recs[attr].orig);
+    });
+  });
+  translatedEls.clear();
+  $$("[data-ar-html]").forEach(function(el){
+    if(arHtmlRecs.has(el))el.innerHTML=arHtmlRecs.get(el);
+  });
+}
+function setLang(lang){
+  LANG=lang==="ar"?"ar":"en";
+  var ar=LANG==="ar",h=document.documentElement;
+  h.lang=ar?"ar":"en";h.dir=ar?"rtl":"ltr";
+  document.title=ar?"أسامة — مطوّر Flutter وiOS":"Osama — Flutter & iOS Developer";
+  $$(".lang-toggle button").forEach(function(b){
+    var on=b.dataset.lang===LANG;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+  });
+  if(ar){
+    $$("[data-ar-html]").forEach(function(el){
+      if(!arHtmlRecs.has(el))arHtmlRecs.set(el,el.innerHTML);
+      el.innerHTML=el.dataset.arHtml;
+    });
+    translateSubtree(document.body);
+  }else{
+    restoreEnglish();
+  }
+  /* the interactive phone follows the site language; its own
+     RTL button can still flip it the other way as a demo */
+  screenEl.dir=ar?"rtl":"ltr";
+  $("#rtlToggle").classList.toggle("on",ar);
+  $("#rtlToggle").setAttribute("aria-pressed",ar);
+  $$("[data-en]",screenEl).forEach(function(el){el.textContent=ar?el.dataset.ar:el.dataset.en});
+  tickClock();
+  if(termStarted){termBody.innerHTML="";termStarted=false;typeIntro()}
+}
+$$(".lang-toggle button").forEach(function(b){
+  b.addEventListener("click",function(){if(b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+});
+if("MutationObserver" in window){
+  new MutationObserver(function(mutations){
+    if(LANG!=="ar")return;
+    mutations.forEach(function(m){
+      if(m.type==="characterData")translateTextNode(m.target);
+      else if(m.type==="attributes")translateAttrs(m.target);
+      else Array.prototype.forEach.call(m.addedNodes,translateSubtree);
+    });
+  }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+}
+
 
 /* ---------- reveal + scrollspy + terminal start ---------- */
 if("IntersectionObserver" in window&&!reduced){
