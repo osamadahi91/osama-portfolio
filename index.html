@@ -315,32 +315,48 @@ html[dir="rtl"] h2.reveal:not(.in){transform:translateX(38px)}
 .exp-row p{margin:3px 0 0;color:var(--muted);font-size:15px;line-height:1.75;max-width:470px}
 
 /* client reviews */
-.trust{--gold:#f2b544;margin-top:52px;display:grid;grid-template-columns:.95fr 1.05fr;background:var(--surface);
-  border:1px solid var(--line);border-radius:28px;overflow:hidden}
-html[data-theme="light"] .trust{--gold:#9c6800}
-.trust-main{padding:40px;background:radial-gradient(420px 300px at 12% 0%,var(--cyan-dim),transparent 70%)}
-.trust-source{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cyan)}
-.trust-score{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
-.trust-score b{font-size:clamp(64px,7vw,88px);line-height:.95;letter-spacing:-.05em;font-weight:800}
-.trust-stars{color:var(--gold);font-size:25px;letter-spacing:4px;line-height:1}
-.trust-stars small{display:block;margin-top:10px;font-size:13.5px;letter-spacing:0;color:var(--muted);font-weight:600}
-.trust-link{margin-top:30px}
-.trust-checked{margin:20px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--faint)}
-.trust-metrics{border-inline-start:1px solid var(--line);display:grid;align-content:stretch}
-.trust-metric{display:flex;align-items:center;gap:24px;padding:28px 38px}
-.trust-metric + .trust-metric{border-top:1px solid var(--line)}
-.trust-metric b{font-size:clamp(34px,3.6vw,46px);letter-spacing:-.045em;font-weight:800;min-width:132px}
-.trust-metric b em{color:var(--cyan);font-style:normal}
-.trust-metric span{font-size:16px;font-weight:600;color:var(--muted);line-height:1.5}
-@media(max-width:860px){
-  .trust{grid-template-columns:1fr}
-  .trust-metrics{border-inline-start:0;border-top:1px solid var(--line)}
-}
+.reviews{--gold:#f2b544;margin-top:52px}
+html[data-theme="light"] .reviews{--gold:#9c6800}
+.review-summary{display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 32px}
+.review-score{display:flex;align-items:center;gap:16px}
+.review-score b{font-size:52px;line-height:1;letter-spacing:-.05em;font-weight:800}
+.review-score .trust-stars{color:var(--gold);font-size:21px;letter-spacing:3px;line-height:1}
+.review-score .trust-stars small{display:block;margin-top:8px;font-size:12.5px;letter-spacing:0;color:var(--muted);font-weight:600}
+.review-metric{border-inline-start:1px solid var(--line);padding-inline-start:34px}
+.review-metric b{font-size:32px;letter-spacing:-.04em;font-weight:800;display:block;line-height:1}
+.review-metric b em{color:var(--cyan);font-style:normal}
+.review-metric span{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-top:8px}
+.review-summary .btn{margin-inline-start:auto}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;align-items:stretch}
+.shot{background:#fff;color:#1f2836;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;font-family:"Archivo",system-ui,sans-serif;text-align:left}
+html[data-theme="light"] .shot{box-shadow:0 20px 48px rgba(80,65,35,.2);border:1px solid rgba(29,27,22,.1)}
+.shot-bar{display:flex;align-items:center;gap:7px;background:#f0f0f0;border-bottom:1px solid #e2e5e8;padding:11px 16px}
+.shot-bar i{width:11px;height:11px;border-radius:50%;flex:none}
+.shot-url{margin-left:10px;background:#fff;border:1px solid #e2e5e8;border-radius:999px;padding:4px 14px;font-size:11px;color:#5b6b7c;font-family:"JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot-body{padding:26px 28px 24px;display:flex;flex-direction:column;flex:1}
+.shot-brand{font-size:17px;font-weight:900;letter-spacing:-.03em;color:#0e1724}
+.shot-brand em{font-style:normal;color:#29b2fe}
+.shot-kind{font-size:10px;font-weight:700;letter-spacing:.16em;color:#7a8794;margin-top:18px;text-transform:uppercase}
+.shot-stars{display:flex;align-items:center;gap:12px;margin-top:10px}
+.shot-stars .stars{color:#ff9100;font-size:24px;letter-spacing:3px;line-height:1}
+.shot-stars b{font-size:20px;font-weight:800;color:#0e1724}
+.shot blockquote{margin:16px 0 0;font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.015em;color:#1f2836}
+.shot-ar{display:none;margin:14px 0 0;padding-top:14px;border-top:1px solid #e8ebee;font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;line-height:1.95;color:#4c5a68;text-align:right}
+html[lang="ar"] .shot-ar{display:block}
+.shot-project{margin-top:auto;padding-top:24px}
+.shot-project small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:#7a8794;text-transform:uppercase}
+.shot-project b{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#0277bd;font-weight:700}
+.shot-foot{margin-top:18px;padding-top:16px;border-top:1px solid #e8ebee;font-size:12px;color:#7a8794;display:flex;align-items:center;gap:8px}
+.shot-foot .tick{width:18px;height:18px;border-radius:50%;background:#5dc26a;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.trust-checked{margin:20px 4px 0;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--faint)}
+@media(max-width:860px){.shots{grid-template-columns:1fr}}
 @media(max-width:760px){
-  .trust{margin-top:40px}
-  .trust-main{padding:30px 24px}
-  .trust-metric{padding:22px 24px;gap:18px}
-  .trust-metric b{min-width:108px}
+  .reviews{margin-top:40px}
+  .review-summary{padding:24px 22px;gap:20px}
+  .review-metric{padding-inline-start:20px}
+  .review-summary .btn{margin-inline-start:0}
+  .shot-body{padding:22px 22px 20px}
+  .shot blockquote{font-size:18px}
 }
 
 /* contact */
@@ -786,22 +802,44 @@ html[dir="rtl"] .whatsapp-float svg{transform:none}
   <div class="wrap">
     <div class="eyebrow reveal">05 — CLIENT REVIEWS <span class="count">Freelancer.com</span></div>
     <h2 class="reveal">Five stars,<br><span class="accent">from clients.</span></h2>
-    <p class="sec-lede reveal">The public numbers on my Freelancer.com profile: rating, reviews, delivery and budget.</p>
-    <div class="trust reveal" data-component="Client reviews / Freelancer.com rating">
-      <div class="trust-main">
-        <div class="trust-source">FREELANCER.COM PROFILE</div>
-        <div class="trust-score">
+    <p class="sec-lede reveal">What clients wrote on my Freelancer.com profile — in their own words.</p>
+    <div class="reviews reveal" data-component="Client reviews / Freelancer.com">
+      <div class="review-summary">
+        <div class="review-score">
           <b dir="ltr">5.0</b>
           <span class="trust-stars"><span role="img" aria-label="5 out of 5 stars">★★★★★</span><small>Overall client rating</small></span>
         </div>
-        <a class="btn btn-solid trust-link" href="https://www.freelancer.com/u/osamadahi9" target="_blank" rel="noopener noreferrer">See the profile <span aria-hidden="true">↗</span></a>
-        <p class="trust-checked">Public profile figures, checked 16 December 2026.</p>
+        <div class="review-metric"><b dir="ltr">100<em>%</em></b><span>On time</span></div>
+        <div class="review-metric"><b dir="ltr">100<em>%</em></b><span>On budget</span></div>
+        <a class="btn btn-solid" href="https://www.freelancer.com/u/osamadahi9" target="_blank" rel="noopener noreferrer">See the profile <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="trust-metrics">
-        <div class="trust-metric"><b dir="ltr">2</b><span>Client reviews</span></div>
-        <div class="trust-metric"><b dir="ltr">100<em>%</em></b><span>On time</span></div>
-        <div class="trust-metric"><b dir="ltr">100<em>%</em></b><span>On budget</span></div>
+      <div class="shots">
+        <article class="shot" dir="ltr">
+          <div class="shot-bar" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="shot-url">freelancer.com/u/osamadahi9</span></div>
+          <div class="shot-body">
+            <div class="shot-brand">Freelancer<em>.com</em></div>
+            <div class="shot-kind">Client review</div>
+            <div class="shot-stars"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>5.0</b></div>
+            <blockquote>“He works very fast and very good technical level! Will hire him again”</blockquote>
+            <p class="shot-ar" dir="rtl" lang="ar">«يعمل بسرعة كبيرة وبمستوى تقني جيد جداً! سأوظّفه مرة أخرى»</p>
+            <div class="shot-project"><small>Project</small><b>play mp4 movie in Xcode project</b></div>
+            <div class="shot-foot"><span class="tick" aria-hidden="true">✓</span> via Freelancer.com</div>
+          </div>
+        </article>
+        <article class="shot" dir="ltr">
+          <div class="shot-bar" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="shot-url">freelancer.com/u/osamadahi9</span></div>
+          <div class="shot-body">
+            <div class="shot-brand">Freelancer<em>.com</em></div>
+            <div class="shot-kind">Client review</div>
+            <div class="shot-stars"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><b>5.0</b></div>
+            <blockquote>“Nicely done, and within time alloted.”</blockquote>
+            <p class="shot-ar" dir="rtl" lang="ar">«عمل مُتقن، وفي الوقت المحدد.»</p>
+            <div class="shot-project"><small>Project</small><b>Write me Swift code to compress videos created on the phone</b></div>
+            <div class="shot-foot"><span class="tick" aria-hidden="true">✓</span> via Freelancer.com</div>
+          </div>
+        </article>
       </div>
+      <p class="trust-checked">From my public Freelancer.com profile, checked 16 December 2026.</p>
     </div>
   </div>
 </section>
@@ -1435,12 +1473,11 @@ var AR_TEXT={
 "Flutter and iOS development, while leading the team.":"تطوير Flutter وiOS، إلى جانب قيادة الفريق.",
 "05 — CLIENT REVIEWS":"05 — آراء العملاء",
 "Five stars,":"خمس نجوم،","from clients.":"من العملاء.",
-"The public numbers on my Freelancer.com profile: rating, reviews, delivery and budget.":"الأرقام العامة في ملفي على Freelancer.com: التقييم، والآراء، والتسليم في الموعد، والالتزام بالميزانية.",
-"FREELANCER.COM PROFILE":"ملف Freelancer.com",
+"What clients wrote on my Freelancer.com profile — in their own words.":"ما كتبه العملاء في ملفي على Freelancer.com — بكلماتهم هم.",
 "5 out of 5 stars":"5 من 5 نجوم","Overall client rating":"التقييم العام من العملاء",
 "See the profile":"شاهد الملف الشخصي",
-"Public profile figures, checked 16 December 2026.":"أرقام الملف العام، تم التحقق منها في 16 ديسمبر 2026.",
-"Client reviews":"آراء العملاء","On time":"في الموعد","On budget":"ضمن الميزانية",
+"From my public Freelancer.com profile, checked 16 December 2026.":"من ملفي العام على Freelancer.com، تم التحقق في 16 ديسمبر 2026.",
+"On time":"في الموعد","On budget":"ضمن الميزانية",
 "Reviews — Freelancer.com rating":"آراء العملاء — تقييم Freelancer.com",
 "06 — CONTACT":"06 — تواصل","remote · Gulf hours":"عن بُعد · بتوقيت الخليج",
 "Have an app":"هل لديك تطبيق","in":"في","mind?":"ذهنك؟",
@@ -1480,7 +1517,7 @@ var textRecs=new WeakMap(),attrRecs=new WeakMap(),translatedNodes=new Set(),tran
 function normText(s){return String(s).replace(/\s+/g," ").trim()}
 function textExcluded(node){
   var p=node.parentElement;
-  return !p||!!p.closest("#phoneScreen,.terminal,.mini .code,script,style,.lang-toggle,[data-ar-html]");
+  return !p||!!p.closest("#phoneScreen,.terminal,.mini .code,.shot,script,style,.lang-toggle,[data-ar-html]");
 }
 function translateTextNode(node){
   if(textExcluded(node))return;
