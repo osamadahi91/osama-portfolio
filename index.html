@@ -148,6 +148,7 @@ h1 .accent svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:
 .stat b{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.045em;font-weight:800;display:block}
 .stat b em{color:var(--cyan);font-style:normal}
 .stat span{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;display:block;margin-top:7px;line-height:1.6}
+.stat-fields{display:block;margin-top:5px;font-size:11px;line-height:1.7;color:var(--faint)}
 .marquee{overflow:hidden;padding:20px 0;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
@@ -294,7 +295,7 @@ html[dir="rtl"] h2.reveal:not(.in){transform:translateX(38px)}
 .contact{padding:140px 0 0;position:relative;overflow:clip}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 480px at 50% 108%,rgba(13,110,122,.45),transparent 68%);pointer-events:none}
 .contact h2{font-size:clamp(52px,8.4vw,116px)}
-.contact-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;margin-top:60px;align-items:start}
+.contact-grid{position:relative;display:grid;grid-template-columns:1fr;gap:22px;margin-top:60px;align-items:start}
 .panel{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:30px;backdrop-filter:blur(14px)}
 .panel .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cyan);display:flex;gap:9px;align-items:center}
 .panel h3{margin:16px 0 0;font-size:25px;letter-spacing:-.035em;line-height:1.15}
@@ -320,7 +321,8 @@ footer{position:relative;margin-top:110px;border-top:1px solid var(--line);paddi
 .foot-links a:hover{color:var(--cyan)}
 
 
-.contact-methods{margin-top:20px}
+.contact-methods{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.contact-method:nth-child(n+3){border-bottom:1px solid var(--line)}
 .contact-method{display:flex;align-items:center;gap:16px;padding:17px 2px;border-top:1px solid var(--line);text-decoration:none;min-height:82px;transition:transform .22s,color .22s}
 .contact-method:last-child{border-bottom:1px solid var(--line)}
 .contact-method:hover{transform:translateX(4px);color:var(--cyan)}
@@ -423,6 +425,9 @@ body.inspect .debug-ribbon{display:block}
   .exp-row p{margin-top:5px}
   .form-row{grid-template-columns:1fr}
   .panel{padding:24px 20px}
+  .contact-methods{grid-template-columns:1fr}
+  .contact-method:nth-child(n+3){border-bottom:0}
+  .contact-method:last-child{border-bottom:1px solid var(--line)}
   .whatsapp-float{right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:56px;height:56px}
   .process-status{width:100%;margin-bottom:2px}
   .contact{padding-top:96px}
@@ -595,7 +600,6 @@ html[dir="rtl"] .whatsapp-float svg{transform:none}
       <div class="phone-controls" role="group" aria-label="Phone controls">
         <button id="lockToggle">🔒 locked</button>
         <button id="rtlToggle" aria-pressed="false">⇄ RTL</button>
-        <button id="inspectToggle" aria-pressed="false">◎ inspect</button>
       </div>
     </div>
   </div>
@@ -605,7 +609,7 @@ html[dir="rtl"] .whatsapp-float svg{transform:none}
 <div class="stats" data-component="Stats strip">
   <div class="wrap stats-grid">
     <div class="stat reveal"><b>7</b><span>YEARS BUILDING<br>MOBILE APPS</span></div>
-    <div class="stat reveal"><b>5</b><span>PLATFORMS</span></div>
+    <div class="stat reveal"><b>3</b><span>PLATFORMS</span><small class="stat-fields">Apps · Web apps · AI automation</small></div>
     <div class="stat reveal"><b>AR<em>/</em>EN</b><span>ARABIC-FIRST, RTL DONE<br>PROPERLY · ENGLISH TOO</span></div>
     <div class="stat reveal"><b>100<em>%</em></b><span>REMOTE — FULL-TIME<br>OR PART-TIME</span></div>
   </div>
@@ -752,29 +756,6 @@ html[dir="rtl"] .whatsapp-float svg{transform:none}
             <span><small>FREELANCER</small><b>@osamadahi9</b></span><span class="go" aria-hidden="true">↗</span>
           </a>
         </div>
-      </div>
-      <div class="panel reveal" data-component="Contact / email form">
-        <div class="k">SEND AN EMAIL</div>
-        <h3>Write your message.</h3>
-        <form class="email-form" id="emailForm">
-          <div class="form-row">
-            <div class="field">
-              <label for="mailName">YOUR NAME</label>
-              <input id="mailName" name="name" type="text" autocomplete="name" required placeholder="Your name">
-            </div>
-            <div class="field">
-              <label for="mailEmail">YOUR EMAIL</label>
-              <input id="mailEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-            </div>
-          </div>
-          <div class="field">
-            <label for="mailMessage">MESSAGE</label>
-            <textarea id="mailMessage" name="message" required placeholder="Tell me about your app or project…"></textarea>
-          </div>
-          <p class="form-note">This opens your own email app with the message addressed to osamaabudahi99@gmail.com and filled in — just press send there.</p>
-          <button class="btn btn-solid email-submit" type="submit">Open email app to send <span aria-hidden="true">↗</span></button>
-          <p class="form-status" id="formStatus" aria-live="polite"></p>
-        </form>
       </div>
     </div>
     <footer>
@@ -1048,18 +1029,6 @@ if("IntersectionObserver" in window){
 }else{processVisible=true}
 setStep(0,false);scheduleStep();
 
-/* ---------- email form (opens the visitor's mail app) ---------- */
-$("#emailForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var name=$("#mailName").value.trim(),email=$("#mailEmail").value.trim(),message=$("#mailMessage").value.trim();
-  if(!name||!email||!message)return;
-  var ar=LANG==="ar";
-  var subject=(ar?"استفسار عن مشروع من ":"Project inquiry from ")+name;
-  var body=(ar?"مرحباً أسامة،":"Hi Osama,")+"\n\n"+message+"\n\n— "+name+"\n"+email;
-  $("#formStatus").textContent=ar?"جارٍ فتح تطبيق البريد…":"Opening your email app…";
-  window.location.href="mailto:osamaabudahi99@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-});
-
 /* ---------- modal ---------- */
 var lastFocus=null;
 function openService(id){
@@ -1120,11 +1089,8 @@ $("#rtlToggle").addEventListener("click",function(){
   tickClock();
 });
 function toggleInspect(){
-  var on=document.body.classList.toggle("inspect");
-  $("#inspectToggle").classList.toggle("on",on);
-  $("#inspectToggle").setAttribute("aria-pressed",on);
+  document.body.classList.toggle("inspect");
 }
-$("#inspectToggle").addEventListener("click",toggleInspect);
 
 /* ---------- theme ---------- */
 function toggleTheme(){
@@ -1155,8 +1121,8 @@ var COMMANDS={
     ? "العربية لغتي الأولى.\nتخطيطات RTL والخطوط العربية وقوائم المتاجر\nباللغتين أرضي الطبيعية. <span class='cy'>جرّب زر RTL في الهاتف بالأعلى</span>"
     : "Arabic is my first language.\nRTL layouts, Arabic typography and bilingual\nstore listings are home ground. <span class='cy'>جرّب زر RTL في الهاتف بالأعلى</span>"},
   contact:function(){return LANG==="ar"
-    ? "انتقل إلى <span class='cy'>05 — تواصل</span> في الأسفل —\nنموذج البريد وواتساب وUpwork وFreelancer هناك.\n<span class='dim'>أحضر الفكرة، وأنا أحضر خط العمل.</span>"
-    : "head to <span class='cy'>05 — CONTACT</span> below —\nthe email form, WhatsApp, Upwork and Freelancer are there.\n<span class='dim'>bring the idea; I will bring the pipeline.</span>"},
+    ? "انتقل إلى <span class='cy'>05 — تواصل</span> في الأسفل —\nالبريد وواتساب وUpwork وFreelancer هناك.\n<span class='dim'>أحضر الفكرة، وأنا أحضر خط العمل.</span>"
+    : "head to <span class='cy'>05 — CONTACT</span> below —\nemail, WhatsApp, Upwork and Freelancer are there.\n<span class='dim'>bring the idea; I will bring the pipeline.</span>"},
   whoami:function(){return LANG==="ar"?"أسامة — مطوّر Flutter وiOS، عن بُعد":"osama — flutter & ios developer, remote"},
   sudo:function(){return LANG==="ar"?"<span class='dim'>محاولة لطيفة. لا صلاحيات جذر هنا — فقط معمارية نظيفة.</span>":"<span class='dim'>nice try. no root here — just clean architecture.</span>"}
 };
@@ -1277,7 +1243,7 @@ var AR_TEXT={
 "Unlock the phone":"فتح قفل الهاتف",
 "🔒 locked":"🔒 مقفل","🔓 open":"🔓 مفتوح","◎ inspect":"◎ فحص",
 "YEARS BUILDING":"سنوات في بناء","MOBILE APPS":"تطبيقات الجوال",
-"PLATFORMS":"منصات",
+"PLATFORMS":"منصات","Apps · Web apps · AI automation":"تطبيقات · تطبيقات ويب · أتمتة بالذكاء الاصطناعي",
 "ARABIC-FIRST, RTL DONE":"العربية أولاً، وRTL","PROPERLY · ENGLISH TOO":"بشكل صحيح · والإنجليزية أيضاً",
 "REMOTE — FULL-TIME":"عن بُعد — دوام كامل","OR PART-TIME":"أو جزئي",
 "AI AUTOMATION":"أتمتة ذكاء اصطناعي","WEB":"ويب","REMOTE":"عن بُعد",
