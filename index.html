@@ -118,52 +118,77 @@ h1 .accent svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:
 .avail{margin-top:26px;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;color:var(--muted);flex-wrap:wrap}
 .avail .ar{font-size:13px;color:var(--text)}
 
-/* phone */
+/* phone — sized so the WHOLE phone fits the screen, no inner scrolling.
+   --phone-w is capped by viewport height (see the two media queries below),
+   and every inner dimension is a multiple of --u (= width / 308, the width
+   the screen was designed at), so the lock screen, app grid and dock scale
+   in proportion and always fit inside the frame, in both languages. */
 .phone-stage{position:relative;display:flex;flex-direction:column;align-items:center}
 .hint{position:absolute;top:-42px;left:4%;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--faint);transform:rotate(-3deg);z-index:3}
-.phone{width:min(322px,86vw);aspect-ratio:9/18.7;border-radius:52px;padding:11px;position:relative;z-index:2;
+.phone{--phone-w:min(302px,88vw);--u:calc(var(--phone-w)/308);
+  width:var(--phone-w);aspect-ratio:9/18.7;border-radius:calc(50*var(--u));padding:calc(10*var(--u));position:relative;z-index:2;flex:none;
   background:linear-gradient(150deg,#5a5a58,#222220 30%,#3d3d3a 55%,#171716);box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(255,255,255,.22)}
+/* desktop/web: smaller than before (322px -> 286px max) and never taller
+   than the space under the nav, so phone + dock + controls are all visible
+   without scrolling the hero (122px hero top + phone + controls <= 100svh).
+   The 242px floor keeps it readable on very short windows. */
+@media(min-width:761px){
+  .phone{--phone-w:clamp(242px,calc((100svh - 206px)*9/18.7),286px)}
+}
+/* mobile: capped the same way, so the full phone (dock included) fits
+   between the fixed nav and the bottom of the screen. */
+@media(max-width:760px){
+  .phone{--phone-w:clamp(min(242px,88vw),min(88vw,calc((100svh - 128px)*9/18.7)),306px)}
+}
 .phone::before,.phone::after{content:"";position:absolute;right:-2.5px;width:3px;border-radius:3px;background:#3a3a38}
-.phone::before{top:150px;height:64px}.phone::after{top:230px;height:40px}
-.screen{height:100%;border-radius:42px;overflow:hidden;position:relative;color:#fff;user-select:none;-webkit-user-select:none;touch-action:pan-y;
+.phone::before{top:calc(140*var(--u));height:calc(60*var(--u))}.phone::after{top:calc(215*var(--u));height:calc(38*var(--u))}
+.screen{height:100%;border-radius:calc(40*var(--u));overflow:hidden;position:relative;color:#fff;user-select:none;-webkit-user-select:none;touch-action:pan-y;
   background:radial-gradient(120% 70% at 50% 0%,#17707e 0%,#0b3d47 45%,#071d24 78%,#2a1d12 130%)}
 .screen .waves{position:absolute;inset:0;opacity:.5;pointer-events:none}
-.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:27px;border-radius:999px;background:#000;z-index:8}
-.statusbar{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0;font-size:12.5px;font-weight:700}
-.statusbar .glyphs{display:flex;gap:5px;align-items:center;font-size:9px;letter-spacing:1px}
-.lock,.home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:64px 14px 16px;transition:transform .65s cubic-bezier(.32,.9,.25,1),opacity .5s}
+.notch{position:absolute;top:calc(10*var(--u));left:50%;transform:translateX(-50%);width:calc(88*var(--u));height:calc(25*var(--u));border-radius:999px;background:#000;z-index:8}
+.statusbar{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:calc(14*var(--u)) calc(24*var(--u)) 0;font-size:calc(12*var(--u));font-weight:700}
+.statusbar .glyphs{display:flex;gap:5px;align-items:center;font-size:calc(9*var(--u));letter-spacing:1px}
+/* content is sized to fit, so normally there is no inner scroll at all and
+   the page scrolls naturally over the phone. .can-scroll is a safety net
+   added by JS only if a screen ever does overflow (e.g. a late font swap):
+   then it scrolls inside the frame, contained, with no visible scrollbar. */
+.lock,.home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;overflow:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:calc(60*var(--u)) calc(13*var(--u)) calc(14*var(--u));transition:transform .65s cubic-bezier(.32,.9,.25,1),opacity .5s}
+.lock::-webkit-scrollbar,.home::-webkit-scrollbar{display:none}
+.lock.can-scroll,.home.can-scroll{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 .home{opacity:0;transform:scale(1.08);pointer-events:none}
 .screen.unlocked .lock{transform:translateY(-104%);opacity:.4;pointer-events:none}
 .screen.unlocked .home{opacity:1;transform:none;pointer-events:auto}
-.lock-date{text-align:center;font-size:14px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.4)}
-.lock-time{text-align:center;font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:1.02;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.lock-sub{text-align:center;font-size:11.5px;opacity:.85;margin-top:2px}
-.notifs{margin-top:auto;display:flex;flex-direction:column;gap:8px}
-.notif{display:flex;gap:11px;align-items:flex-start;text-align:start;width:100%;border:0;color:#fff;padding:12px 13px;border-radius:22px;
+.lock-date{text-align:center;font-size:calc(13.5*var(--u));font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.lock-time{text-align:center;font-size:calc(70*var(--u));font-weight:800;letter-spacing:-.04em;line-height:1.02;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.lock-sub{text-align:center;font-size:calc(11.5*var(--u));opacity:.85;margin-top:2px}
+.notifs{margin-top:auto;display:flex;flex-direction:column;gap:calc(8*var(--u))}
+.notif{display:flex;gap:calc(10*var(--u));align-items:flex-start;text-align:start;width:100%;border:0;color:#fff;
+  padding:calc(11*var(--u)) calc(12*var(--u));border-radius:calc(20*var(--u));
   background:rgba(38,44,46,.52);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
   box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);transition:transform .15s}
 .notif:active{transform:scale(.98)}
-.nicon{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff}
-.notif b{font-size:13px;display:block}
-.notif p{margin:2px 0 0;font-size:12px;line-height:1.4;opacity:.88}
-.notif time{margin-inline-start:auto;font-size:10.5px;opacity:.65;flex:none}
-.unlock{margin:16px auto 0;background:none;border:0;color:#fff;font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 20px 0}
-.unlock .bar{width:128px;height:5px;border-radius:99px;background:#fff}
-.unlock .chev{animation:bob 1.8s ease-in-out infinite;font-size:12px;line-height:1}
+.nicon{width:calc(36*var(--u));height:calc(36*var(--u));border-radius:calc(10*var(--u));flex:none;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(12.5*var(--u));color:#fff}
+.notif b{font-size:calc(13*var(--u));display:block}
+.notif p{margin:2px 0 0;font-size:calc(12*var(--u));line-height:1.4;opacity:.88}
+.notif time{margin-inline-start:auto;font-size:calc(10.5*var(--u));opacity:.65;flex:none}
+.unlock{margin:calc(14*var(--u)) auto 0;background:none;border:0;color:#fff;font-size:calc(11.5*var(--u));font-weight:600;display:flex;flex-direction:column;align-items:center;gap:calc(7*var(--u));padding:4px 20px 0}
+.unlock .bar{width:calc(118*var(--u));height:5px;border-radius:99px;background:#fff}
+.unlock .chev{animation:bob 1.8s ease-in-out infinite;font-size:calc(12*var(--u));line-height:1}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.home-head{padding:6px 8px 16px}
-.home-head small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;opacity:.75}
-.home-head h3{margin:5px 0 0;font-size:23px;letter-spacing:-.03em}
-.widget{margin:0 4px 18px;border-radius:24px;padding:16px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
-.widget .w-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;opacity:.85}
-.widget b{display:block;font-size:19px;margin-top:8px;letter-spacing:-.02em}
-.widget p{margin:4px 0 0;font-size:11.5px;opacity:.85;line-height:1.5}
-.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:0 4px}
-.app{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;font-size:10.5px;font-weight:600;min-height:74px}
-.app .tile{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.home-head{padding:calc(5*var(--u)) calc(7*var(--u)) calc(14*var(--u))}
+.home-head small{font-family:var(--mono);font-size:calc(9.5*var(--u));letter-spacing:.14em;opacity:.75}
+.home-head h3{margin:calc(5*var(--u)) 0 0;font-size:calc(22*var(--u));letter-spacing:-.03em}
+.widget{margin:0 calc(3*var(--u)) calc(16*var(--u));border-radius:calc(22*var(--u));padding:calc(15*var(--u));background:rgba(255,255,255,.14);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.widget .w-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:calc(9.5*var(--u));letter-spacing:.1em;opacity:.85}
+.widget b{display:block;font-size:calc(18*var(--u));margin-top:calc(7*var(--u));letter-spacing:-.02em;line-height:1.3}
+.widget p{margin:4px 0 0;font-size:calc(11.5*var(--u));opacity:.85;line-height:1.5}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(14*var(--u)) calc(6*var(--u));padding:0 calc(3*var(--u))}
+.app{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--u));padding:2px 0;font-size:calc(11*var(--u));font-weight:600;line-height:1.3;min-height:calc(72*var(--u))}
+.app .tile{width:calc(53*var(--u));height:calc(53*var(--u));border-radius:calc(15*var(--u));display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(14*var(--u));box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
 .app:active .tile{transform:scale(.9)}
-.dock{margin-top:auto;display:flex;justify-content:space-around;padding:12px 8px;border-radius:28px;background:rgba(255,255,255,.16);backdrop-filter:blur(16px)}
-.dock .tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;border:0}
+.dock{margin-top:auto;flex:none;display:flex;justify-content:space-around;padding:calc(11*var(--u)) calc(7*var(--u));border-radius:calc(26*var(--u));background:rgba(255,255,255,.16);backdrop-filter:blur(16px)}
+.dock .tile{width:calc(49*var(--u));height:calc(49*var(--u));border-radius:calc(14*var(--u));display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:calc(13*var(--u));color:#fff;border:0}
 .phone-controls{margin-top:22px;display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);z-index:3}
 .phone-controls button{border:0;background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;padding:8px 15px;border-radius:999px;min-height:38px;transition:.2s}
 .phone-controls button:hover{color:var(--text)}
@@ -488,7 +513,6 @@ body.inspect .debug-ribbon{display:block}
   .lede{font-size:16px}
   .hint{display:none}
   .chip-float{width:46px;height:46px;border-radius:13px;font-size:10px}
-  .phone{width:min(330px,88vw)}
   .stats-grid{grid-template-columns:1fr 1fr}
   .stat{padding:26px 18px}.stat:first-child{padding-inline-start:0}
   .stat:nth-child(3){border-inline-start:0;padding-inline-start:0}
@@ -1226,7 +1250,21 @@ $("#lockToggle").addEventListener("click",function(){setLocked(screenEl.classLis
     if(y0===null)return;var dy=e.clientY-y0;y0=null;
     if(dy<-45)setLocked(false);else if(dy>70&&screenEl.classList.contains("unlocked"))setLocked(true);
   });
+  screenEl.addEventListener("pointercancel",function(){y0=null});
 })();
+/* The phone is sized so both screens fit the frame outright. This only
+   arms a contained, scrollbar-free inner scroll if one ever overflows
+   (late font swap, longer string), so nothing is ever cut off — and
+   while everything fits, swiping over the phone scrolls the page. */
+function fitPhoneScreens(){
+  [$("#lockScreen"),$("#homeScreen")].forEach(function(el){
+    if(el)el.classList.toggle("can-scroll",el.scrollHeight>el.clientHeight+1);
+  });
+}
+fitPhoneScreens();
+window.addEventListener("resize",fitPhoneScreens);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPhoneScreens);
+new MutationObserver(fitPhoneScreens).observe(screenEl,{subtree:true,characterData:true,attributes:true,attributeFilter:["dir"]});
 $("#rtlToggle").addEventListener("click",function(){
   var rtl=screenEl.dir!=="rtl";
   screenEl.dir=rtl?"rtl":"ltr";
