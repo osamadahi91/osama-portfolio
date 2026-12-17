@@ -91,6 +91,15 @@ a{color:inherit}
              radial-gradient(520px 420px at 8% 90%,rgba(31,200,232,.08),transparent 65%)}
 html[data-theme="light"] .hero::before{background:radial-gradient(720px 560px at 78% 32%,rgba(45,170,185,.28),transparent 65%),radial-gradient(520px 420px at 8% 90%,rgba(220,170,90,.18),transparent 65%)}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+/* desktop/web: the phone column is taller than the copy, so centring pushed
+   the avatar/headline far below the fixed nav — top-align both columns and
+   trim the hero's top padding so the hero sits closer to the nav.
+   Mobile (max-width:760px) keeps its own spacing untouched. */
+@media(min-width:761px){
+  .hero{padding-top:122px}
+  .hero-grid{align-items:start}
+  .hero-grid>div:first-child{padding-top:18px}
+}
 .identity{display:flex;align-items:center;gap:13px;margin-bottom:34px}
 .identity .avatar{width:50px;height:50px;font-size:21px}
 .identity .n{font-family:var(--mono);font-size:13px}
